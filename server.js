@@ -680,6 +680,44 @@ const questions = [
       "أميتر"
     ],
     "answer": 2
+  },
+  {
+    "id": 134,
+    "type": "mcq",
+    "en": "In EEG, very-low-frequency waves produced during deep sleep are:",
+    "ar": "في تخطيط كهربية الدماغ، الموجات ذات التردد المنخفض جدًا التي تظهر أثناء النوم العميق هي:",
+    "options": [
+      "Alpha waves",
+      "Beta waves",
+      "Delta waves",
+      "Theta waves"
+    ],
+    "optionsAr": [
+      "موجات ألفا",
+      "موجات بيتا",
+      "موجات دلتا",
+      "موجات ثيتا"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 135,
+    "type": "mcq",
+    "en": "Which brain waves are among the fastest and are mainly associated with higher-order cognitive functions?",
+    "ar": "أي موجات الدماغ تُعد من الأسرع وترتبط بشكل رئيسي بالوظائف الإدراكية العليا؟",
+    "options": [
+      "Alpha waves",
+      "Beta waves",
+      "Gamma waves",
+      "Theta waves"
+    ],
+    "optionsAr": [
+      "موجات ألفا",
+      "موجات بيتا",
+      "موجات جاما",
+      "موجات ثيتا"
+    ],
+    "answer": 2
   }
 ];
 
