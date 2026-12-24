@@ -2049,7 +2049,9 @@ const questions = [
     ],
     "answer": 0
   }
-];
+ ];
+
+const examModels = { A: questions.slice(0, 53), B: questions.slice(53) };
 
 async function init() {
  await pool.query(`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)`);
@@ -2057,25 +2059,30 @@ async function init() {
  await pool.query(`ALTER TABLE students ALTER COLUMN full_name DROP NOT NULL`);
  await pool.query(`ALTER TABLE students ALTER COLUMN university_number DROP NOT NULL`);
  await pool.query(`CREATE TABLE IF NOT EXISTS attempts(id UUID PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), submitted_at TIMESTAMPTZ, score INTEGER, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'in_progress')`);
+ await pool.query(`ALTER TABLE attempts ADD COLUMN IF NOT EXISTS model TEXT`);
  await pool.query(`CREATE TABLE IF NOT EXISTS attempt_answers(id BIGSERIAL PRIMARY KEY, attempt_id UUID NOT NULL REFERENCES attempts(id) ON DELETE CASCADE, question_id INTEGER NOT NULL, answer JSONB NOT NULL, is_correct BOOLEAN NOT NULL, UNIQUE(attempt_id,question_id))`);
  await pool.query(`CREATE INDEX IF NOT EXISTS attempts_student_idx ON attempts(student_id)`);
 }
 const adminOnly = (req,res,next) => req.session && req.session.admin === true ? next() : res.status(401).json({error:"غير مصرح"});
 app.get("/healthz", async (req,res) => { try { await pool.query("SELECT 1"); res.json({ok:true}); } catch(e) { res.status(503).json({ok:false}); }});
 app.post("/api/visit", async (req,res) => { const ip = String(req.ip || "").slice(0,100); const hash = crypto.createHash("sha256").update(ip + process.env.SESSION_SECRET).digest("hex"); await pool.query("INSERT INTO exam_visits(ip_hash) VALUES($1)",[hash]); res.json({ok:true}); });
-app.get("/api/questions", (req,res) => res.json(questions.map(({answer,...q})=>q)));
+app.get("/api/questions", (req,res) => res.json({A:examModels.A.length,B:examModels.B.length}));
 app.post("/api/start", async (req,res) => {
  const rawName = req.body && typeof req.body.fullName === "string" ? req.body.fullName : "";
  const fullName = rawName.trim().replace(/\s+/g," ");
+ const model = String(req.body?.model || "").toUpperCase();
+ if (!fullName) return res.status(400).json({error:"اكتب اسم الطالب أولًا."});
  if (fullName.length > 120) return res.status(400).json({error:"الاسم طويل جدًا. اختصره من فضلك."});
+ if (!examModels[model]) return res.status(400).json({error:"اختر النموذج A أو B."});
+ const selectedQuestions = examModels[model];
  const client = await pool.connect();
  try {
   await client.query("BEGIN");
-  const s = await client.query("INSERT INTO students(full_name) VALUES($1) RETURNING id",[fullName || null]);
+  const s = await client.query("INSERT INTO students(full_name) VALUES($1) RETURNING id",[fullName]);
   const attemptId = crypto.randomUUID();
-  await client.query("INSERT INTO attempts(id,student_id,total) VALUES($1,$2,$3)",[attemptId,s.rows[0].id,questions.length]);
+  await client.query("INSERT INTO attempts(id,student_id,total,model) VALUES($1,$2,$3,$4)",[attemptId,s.rows[0].id,selectedQuestions.length,model]);
   await client.query("COMMIT");
-  res.json({attemptId,questions:questions.map(({answer,...q})=>q)});
+  res.json({attemptId,model,questions:selectedQuestions.map(({answer,...q})=>q)});
  } catch(e) { await client.query("ROLLBACK"); console.error(e); res.status(500).json({error:"تعذر بدء الاختبار."}); } finally { client.release(); }
 });
 app.post("/api/submit", async (req,res) => {
@@ -2084,10 +2091,11 @@ app.post("/api/submit", async (req,res) => {
  const client = await pool.connect();
  try {
   await client.query("BEGIN");
-  const attempt = await client.query("SELECT status FROM attempts WHERE id=$1 FOR UPDATE",[attemptId]);
+  const attempt = await client.query("SELECT status,model FROM attempts WHERE id=$1 FOR UPDATE",[attemptId]);
   if (!attempt.rowCount || attempt.rows[0].status !== "in_progress") { await client.query("ROLLBACK"); return res.status(409).json({error:"هذه المحاولة غير متاحة أو تم تسليمها مسبقًا."}); }
+  const selectedQuestions = examModels[attempt.rows[0].model] || questions;
   let score=0;
-  for (const q of questions) {
+  for (const q of selectedQuestions) {
    const item = answers.find(a => Number(a.questionId) === q.id);
    const value = item ? item.answer : null;
    const correct = value === q.answer;
@@ -2096,8 +2104,8 @@ app.post("/api/submit", async (req,res) => {
   }
   await client.query("UPDATE attempts SET submitted_at=NOW(),score=$2,status='completed' WHERE id=$1",[attemptId,score]);
   await client.query("COMMIT");
-  const review = questions.map(q => { const item = answers.find(a => Number(a.questionId) === q.id); const value = item ? item.answer : null; const selectedIndex = Number.isInteger(value) ? value : null; return { questionId:q.id, en:q.en, ar:q.ar, options:q.options, optionsAr:q.optionsAr, selectedIndex, correctIndex:q.answer, isCorrect:value === q.answer, unanswered:value === null }; });
-  res.json({score,total:questions.length,percentage:Math.round(score/questions.length*100),correct:score,wrong:questions.length-score,review});
+  const review = selectedQuestions.map(q => { const item = answers.find(a => Number(a.questionId) === q.id); const value = item ? item.answer : null; const selectedIndex = Number.isInteger(value) ? value : null; return { questionId:q.id, en:q.en, ar:q.ar, options:q.options, optionsAr:q.optionsAr, selectedIndex, correctIndex:q.answer, isCorrect:value === q.answer, unanswered:value === null }; });
+  res.json({score,total:selectedQuestions.length,percentage:Math.round(score/selectedQuestions.length*100),correct:score,wrong:selectedQuestions.length-score,review});
  } catch(e) { await client.query("ROLLBACK"); res.status(500).json({error:"حدث خطأ أثناء حفظ الإجابات."}); } finally { client.release(); }
 });
 app.post("/api/admin/login", async (req,res) => {
@@ -2118,7 +2126,7 @@ app.get("/api/admin/summary", adminOnly, async (req,res) => {
  res.json({visits:v.rows[0].count,students:s.rows[0].count,attempts:a.rows[0],average:a.rows[0].completed ? Number(avg.rows[0].average||0) : 0});
 });
 app.get("/api/admin/attempts", adminOnly, async (req,res) => {
- const r=await pool.query("SELECT COALESCE(NULLIF(st.full_name,''),'طالب بدون اسم') AS full_name,at.id,at.started_at,at.submitted_at,at.score,at.total,at.status, CASE WHEN at.status='completed' THEN (SELECT COUNT(*)::int FROM attempt_answers aa WHERE aa.attempt_id=at.id AND aa.is_correct) ELSE NULL END AS correct_count, CASE WHEN at.status='completed' THEN (SELECT COUNT(*)::int FROM attempt_answers aa WHERE aa.attempt_id=at.id AND NOT aa.is_correct) ELSE NULL END AS wrong_count FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC LIMIT 500");
+ const r=await pool.query("SELECT COALESCE(NULLIF(st.full_name,''),'طالب بدون اسم') AS full_name,at.id,at.started_at,at.submitted_at,at.score,at.total,at.status,at.model, CASE WHEN at.status='completed' THEN (SELECT COUNT(*)::int FROM attempt_answers aa WHERE aa.attempt_id=at.id AND aa.is_correct) ELSE NULL END AS correct_count, CASE WHEN at.status='completed' THEN (SELECT COUNT(*)::int FROM attempt_answers aa WHERE aa.attempt_id=at.id AND NOT aa.is_correct) ELSE NULL END AS wrong_count FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC LIMIT 500");
  res.json(r.rows);
 });
 app.get("/api/admin/attempts/:id", adminOnly, async (req,res) => {
