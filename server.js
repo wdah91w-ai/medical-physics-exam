@@ -55,7 +55,9 @@ const questions = [
 
 async function init() {
  await pool.query(`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)`);
- await pool.query(`CREATE TABLE IF NOT EXISTS students(id BIGSERIAL PRIMARY KEY, full_name TEXT NOT NULL, university_number TEXT NOT NULL UNIQUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS students(id BIGSERIAL PRIMARY KEY, full_name TEXT, university_number TEXT UNIQUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+ await pool.query(`ALTER TABLE students ALTER COLUMN full_name DROP NOT NULL`);
+ await pool.query(`ALTER TABLE students ALTER COLUMN university_number DROP NOT NULL`);
  await pool.query(`CREATE TABLE IF NOT EXISTS attempts(id UUID PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), submitted_at TIMESTAMPTZ, score INTEGER, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'in_progress')`);
  await pool.query(`CREATE TABLE IF NOT EXISTS attempt_answers(id BIGSERIAL PRIMARY KEY, attempt_id UUID NOT NULL REFERENCES attempts(id) ON DELETE CASCADE, question_id INTEGER NOT NULL, answer JSONB NOT NULL, is_correct BOOLEAN NOT NULL, UNIQUE(attempt_id,question_id))`);
  await pool.query(`CREATE INDEX IF NOT EXISTS attempts_student_idx ON attempts(student_id)`);
@@ -65,18 +67,18 @@ app.get("/healthz", async (req,res) => { try { await pool.query("SELECT 1"); res
 app.post("/api/visit", async (req,res) => { const ip = String(req.ip || "").slice(0,100); const hash = crypto.createHash("sha256").update(ip + process.env.SESSION_SECRET).digest("hex"); await pool.query("INSERT INTO exam_visits(ip_hash) VALUES($1)",[hash]); res.json({ok:true}); });
 app.get("/api/questions", (req,res) => res.json(questions.map(({answer,...q})=>q)));
 app.post("/api/start", async (req,res) => {
- const fullName = String(req.body.fullName || "").trim().replace(/\s+/g," ");
- const universityNumber = String(req.body.universityNumber || "").trim();
- if (fullName.length < 3 || fullName.length > 120 || !/^[\p{L}\p{N}\/_-]{3,30}$/u.test(universityNumber)) return res.status(400).json({error:"أدخل الاسم الكامل والرقم الجامعي بصورة صحيحة."});
+ const rawName = req.body && typeof req.body.fullName === "string" ? req.body.fullName : "";
+ const fullName = rawName.trim().replace(/\\s+/g," ");
+ if (fullName.length > 120) return res.status(400).json({error:"الاسم طويل جدًا. اختصره من فضلك."});
  const client = await pool.connect();
  try {
   await client.query("BEGIN");
-  let s = await client.query("INSERT INTO students(full_name,university_number) VALUES($1,$2) ON CONFLICT(university_number) DO UPDATE SET full_name=EXCLUDED.full_name RETURNING id",[fullName,universityNumber]);
+  const s = await client.query("INSERT INTO students(full_name) VALUES($1) RETURNING id",[fullName || null]);
   const attemptId = crypto.randomUUID();
   await client.query("INSERT INTO attempts(id,student_id,total) VALUES($1,$2,$3)",[attemptId,s.rows[0].id,questions.length]);
   await client.query("COMMIT");
   res.json({attemptId,questions:questions.map(({answer,...q})=>q)});
- } catch(e) { await client.query("ROLLBACK"); res.status(500).json({error:"تعذر بدء الاختبار."}); } finally { client.release(); }
+ } catch(e) { await client.query("ROLLBACK"); console.error(e); res.status(500).json({error:"تعذر بدء الاختبار."}); } finally { client.release(); }
 });
 app.post("/api/submit", async (req,res) => {
  const {attemptId,answers} = req.body || {};
@@ -117,18 +119,18 @@ app.get("/api/admin/summary", adminOnly, async (req,res) => {
  res.json({visits:v.rows[0].count,students:s.rows[0].count,attempts:a.rows[0],average:a.rows[0].completed ? Number(avg.rows[0].average||0) : 0});
 });
 app.get("/api/admin/attempts", adminOnly, async (req,res) => {
- const r=await pool.query(`SELECT st.full_name,st.university_number,at.id,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC LIMIT 500`);
+ const r=await pool.query("SELECT COALESCE(NULLIF(st.full_name,''),'طالب بدون اسم') AS full_name,at.id,at.started_at,at.submitted_at,at.score,at.total,at.status, CASE WHEN at.status='completed' THEN (SELECT COUNT(*)::int FROM attempt_answers aa WHERE aa.attempt_id=at.id AND aa.is_correct) ELSE NULL END AS correct_count, CASE WHEN at.status='completed' THEN (SELECT COUNT(*)::int FROM attempt_answers aa WHERE aa.attempt_id=at.id AND NOT aa.is_correct) ELSE NULL END AS wrong_count FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC LIMIT 500");
  res.json(r.rows);
 });
 app.get("/api/admin/attempts/:id", adminOnly, async (req,res) => {
  const r=await pool.query("SELECT question_id,answer AS student_answer,is_correct FROM attempt_answers WHERE attempt_id=$1 ORDER BY question_id",[req.params.id]);
- res.json(r.rows.map(a=>{const q=questions.find(x=>x.id===a.question_id);return {question_id:a.question_id,en:q?.en,ar:q?.ar,student_answer:a.student_answer,correct_answer:q?.answer,is_correct:a.is_correct};}));
+ res.json(r.rows.map(a=>{const q=questions.find(x=>x.id===a.question_id);const display=value=>q?.type==="mcq"?(q.options[value] ?? "بدون إجابة"):(value===true?"True":value===false?"False":"بدون إجابة");return {question_id:a.question_id,en:q?.en,ar:q?.ar,student_answer:display(a.student_answer),correct_answer:display(q?.answer),is_correct:a.is_correct};}));
 });
 app.get("/api/admin/export.csv", adminOnly, async (req,res) => {
- const r=await pool.query(`SELECT st.full_name,st.university_number,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC`);
+ const r=await pool.query(`SELECT COALESCE(NULLIF(st.full_name,''),'طالب بدون اسم') AS full_name,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC`);
  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  res.setHeader("Content-Type","text/csv; charset=utf-8"); res.setHeader("Content-Disposition",'attachment; filename="medical-physics-results.csv"');
- res.send("\\uFEFF"+["الاسم,الرقم الجامعي,بداية المحاولة,وقت التسليم,الدرجة,الدرجة الكلية,الحالة",...r.rows.map(x=>[x.full_name,x.university_number,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\\n"));
+ res.send("\\uFEFF"+["الاسم,بداية المحاولة,وقت التسليم,الدرجة,الدرجة الكلية,الحالة",...r.rows.map(x=>[x.full_name,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\\n"));
 });
 app.get("*",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
 init().then(()=>app.listen(process.env.PORT||10000,"0.0.0.0",()=>console.log("Medical Physics Exam ready"))).catch(e=>{console.error(e);process.exit(1);});
