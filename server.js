@@ -1820,6 +1820,234 @@ const questions = [
       "يستبدل جميع وسائل التصوير"
     ],
     "answer": 0
+  },
+  {
+    "id": 194,
+    "type": "mcq",
+    "en": "Which ion is incorrectly described as the main ion responsible for high resting membrane permeability in the Model B statement?",
+    "ar": "أي أيون ورد بصورة غير صحيحة في عبارة النموذج (B) بوصفه الأيون الذي يتمتع بنفاذية عالية أثناء الراحة؟",
+    "options": [
+      "Sodium (Na⁺)",
+      "Potassium (K⁺)",
+      "Both equally",
+      "Neither ion crosses the membrane"
+    ],
+    "optionsAr": [
+      "الصوديوم (Na⁺)",
+      "البوتاسيوم (K⁺)",
+      "كلاهما بالتساوي",
+      "لا يعبر أي منهما الغشاء"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 195,
+    "type": "mcq",
+    "en": "Which ion normally moves outward through potassium leak channels down its electrochemical gradient at rest?",
+    "ar": "أي أيون يتحرك عادةً إلى الخارج عبر قنوات تسرب البوتاسيوم وفق تدرجه الكهروكيميائي أثناء الراحة؟",
+    "options": [
+      "Potassium (K⁺)",
+      "Sodium (Na⁺) through K⁺ leak channels",
+      "Red blood cells",
+      "Proteins"
+    ],
+    "optionsAr": [
+      "البوتاسيوم (K⁺)",
+      "الصوديوم (Na⁺) عبر قنوات تسرب K⁺",
+      "كريات الدم الحمراء",
+      "البروتينات"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 196,
+    "type": "mcq",
+    "en": "Why are biological signals not considered perfectly pure signals?",
+    "ar": "لماذا لا تُعد الإشارات الحيوية إشارات نقية تمامًا؟",
+    "options": [
+      "They may contain noise and interference",
+      "They contain no electrical information",
+      "They cannot be recorded",
+      "They are always constant"
+    ],
+    "optionsAr": [
+      "لأنها قد تحتوي على ضوضاء وتداخل",
+      "لأنها لا تحتوي على معلومات كهربائية",
+      "لأنه لا يمكن تسجيلها",
+      "لأنها ثابتة دائمًا"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 197,
+    "type": "mcq",
+    "en": "Which ECG paper speed value is incorrect as a usual standard value in the exam variants?",
+    "ar": "أي قيمة لسرعة ورق تخطيط القلب غير صحيحة بوصفها القيمة القياسية المعتادة في صيغ الاختبار؟",
+    "options": [
+      "30 mm/s",
+      "25 mm/s",
+      "25 millimetres per second",
+      "The standard value is 25 mm/s"
+    ],
+    "optionsAr": [
+      "30 ملم/ثانية",
+      "25 ملم/ثانية",
+      "25 مليمترًا في الثانية",
+      "القيمة القياسية 25 ملم/ثانية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 198,
+    "type": "mcq",
+    "en": "Which number of ECG leads is an incorrect claim in the supplied true/false variants?",
+    "ar": "أي عدد لمسارات تخطيط القلب يُعد ادعاءً غير صحيح في صيغ الصح والخطأ المرفقة؟",
+    "options": [
+      "20 leads",
+      "12 leads",
+      "A standard 12-lead ECG",
+      "12 standard leads"
+    ],
+    "optionsAr": [
+      "20 مسارًا",
+      "12 مسارًا",
+      "تخطيط قلب قياسي ذو 12 مسارًا",
+      "12 مسارًا قياسيًا"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 199,
+    "type": "mcq",
+    "en": "Which statement correctly describes EMG during muscle contraction rather than at rest?",
+    "ar": "أي عبارة تصف تخطيط كهربية العضل بشكل صحيح أثناء انقباض العضلة وليس أثناء الراحة؟",
+    "options": [
+      "Signal amplitude and frequency generally increase during contraction",
+      "The signal always increases at rest",
+      "The signal becomes an X-ray image",
+      "The signal measures blood pressure"
+    ],
+    "optionsAr": [
+      "تزداد سعة الإشارة وترددها عمومًا أثناء الانقباض",
+      "تزداد الإشارة دائمًا أثناء الراحة",
+      "تتحول الإشارة إلى صورة أشعة سينية",
+      "تقيس الإشارة ضغط الدم"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 200,
+    "type": "mcq",
+    "en": "Which cells generate electrical impulses in the brain?",
+    "ar": "أي خلايا تولّد النبضات الكهربائية في الدماغ؟",
+    "options": [
+      "Nerve cells (neurons)",
+      "Red blood cells",
+      "Bone cells only",
+      "Skin surface cells only"
+    ],
+    "optionsAr": [
+      "الخلايا العصبية",
+      "كريات الدم الحمراء",
+      "خلايا العظام فقط",
+      "خلايا سطح الجلد فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 201,
+    "type": "mcq",
+    "en": "What is the role of the signal emitted by the patient in MRI?",
+    "ar": "ما دور الإشارة المنبعثة من المريض في التصوير بالرنين المغناطيسي؟",
+    "options": [
+      "It is used to reconstruct the image",
+      "It is discarded and never measured",
+      "It controls ECG paper speed",
+      "It produces ionizing X-rays"
+    ],
+    "optionsAr": [
+      "تُستخدم لإعادة بناء الصورة",
+      "يتم تجاهلها ولا تُقاس مطلقًا",
+      "تتحكم في سرعة ورق تخطيط القلب",
+      "تنتج أشعة سينية مؤينة"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 202,
+    "type": "mcq",
+    "en": "Which X-ray target-related statement is correct?",
+    "ar": "أي عبارة صحيحة تتعلق بمادة الهدف في الأشعة السينية؟",
+    "options": [
+      "Characteristic line wavelengths depend on the target material",
+      "All X-ray wavelengths are characteristic of the patient's tissues",
+      "The target material has no effect on characteristic radiation",
+      "The spectrum is the same as visible light"
+    ],
+    "optionsAr": [
+      "تعتمد الأطوال الموجية للخطوط المميزة على مادة الهدف",
+      "جميع أطوال الأشعة السينية مميزة لأنسجة المريض",
+      "لا تؤثر مادة الهدف في الإشعاع المميز",
+      "الطيف مطابق للضوء المرئي"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 203,
+    "type": "mcq",
+    "en": "Which statement about continuous X-ray radiation is most accurate?",
+    "ar": "أي عبارة عن إشعاع الأشعة السينية المستمر هي الأدق؟",
+    "options": [
+      "The continuous spectrum is not determined by the target's characteristic line wavelengths",
+      "It consists only of the target's characteristic lines",
+      "It is produced by the patient's heartbeat",
+      "It is identical to UV phototherapy"
+    ],
+    "optionsAr": [
+      "لا يتحدد الطيف المستمر بالأطوال الموجية الخطية المميزة لمادة الهدف",
+      "يتكون فقط من الخطوط المميزة لمادة الهدف",
+      "ينتج عن نبضات قلب المريض",
+      "يطابق العلاج بالأشعة فوق البنفسجية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 204,
+    "type": "mcq",
+    "en": "Which CT scanner component set is complete?",
+    "ar": "أي مجموعة من مكونات جهاز التصوير المقطعي المحوسب مكتملة؟",
+    "options": [
+      "X-ray tube, detector array, gantry, and computer",
+      "Anode and cathode only",
+      "Magnet and scalp electrodes",
+      "Thermometer and voltmeter"
+    ],
+    "optionsAr": [
+      "أنبوب الأشعة السينية ومصفوفة الكواشف والقنطرة والحاسوب",
+      "المصعد والمهبط فقط",
+      "مغناطيس وأقطاب فروة الرأس",
+      "مقياس حرارة وفولتميتر"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 205,
+    "type": "mcq",
+    "en": "Which statement about visible light is correct?",
+    "ar": "أي عبارة صحيحة عن الضوء المرئي؟",
+    "options": [
+      "The human eye detects approximately 400–700 nm",
+      "The human eye detects only 100–1000 nm as visible light",
+      "Visible light has no wavelength",
+      "Visible light is the same as X-rays"
+    ],
+    "optionsAr": [
+      "تستطيع العين البشرية تمييز نحو 400–700 نانومتر",
+      "تُميز العين فقط 100–1000 نانومتر بوصفه ضوءًا مرئيًا",
+      "ليس للضوء المرئي طول موجي",
+      "الضوء المرئي هو نفسه الأشعة السينية"
+    ],
+    "answer": 0
   }
 ];
 
