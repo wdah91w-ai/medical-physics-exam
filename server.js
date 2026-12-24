@@ -121,8 +121,8 @@ app.get("/api/admin/attempts", adminOnly, async (req,res) => {
  res.json(r.rows);
 });
 app.get("/api/admin/attempts/:id", adminOnly, async (req,res) => {
- const r=await pool.query(\`SELECT q.id question_id,q.en,q.ar,q.answer correct_answer,aa.answer student_answer,aa.is_correct FROM attempt_answers aa JOIN attempts at ON at.id=aa.attempt_id JOIN students st ON st.id=at.student_id JOIN (SELECT jsonb_array_elements($1::jsonb) AS q) x ON (x.q->>'id')::int=aa.question_id WHERE aa.attempt_id=$2 ORDER BY aa.question_id\`,[JSON.stringify(questions),req.params.id]);
- res.json(r.rows);
+ const r=await pool.query("SELECT question_id,answer AS student_answer,is_correct FROM attempt_answers WHERE attempt_id=$1 ORDER BY question_id",[req.params.id]);
+ res.json(r.rows.map(a=>{const q=questions.find(x=>x.id===a.question_id);return {question_id:a.question_id,en:q?.en,ar:q?.ar,student_answer:a.student_answer,correct_answer:q?.answer,is_correct:a.is_correct};}));
 });
 app.get("/api/admin/export.csv", adminOnly, async (req,res) => {
  const r=await pool.query(\`SELECT st.full_name,st.university_number,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC\`);
