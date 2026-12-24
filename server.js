@@ -54,11 +54,11 @@ const questions = [
 ];
 
 async function init() {
- await pool.query(\`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)\`);
- await pool.query(\`CREATE TABLE IF NOT EXISTS students(id BIGSERIAL PRIMARY KEY, full_name TEXT NOT NULL, university_number TEXT NOT NULL UNIQUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())\`);
- await pool.query(\`CREATE TABLE IF NOT EXISTS attempts(id UUID PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), submitted_at TIMESTAMPTZ, score INTEGER, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'in_progress')\`);
- await pool.query(\`CREATE TABLE IF NOT EXISTS attempt_answers(id BIGSERIAL PRIMARY KEY, attempt_id UUID NOT NULL REFERENCES attempts(id) ON DELETE CASCADE, question_id INTEGER NOT NULL, answer JSONB NOT NULL, is_correct BOOLEAN NOT NULL, UNIQUE(attempt_id,question_id))\`);
- await pool.query(\`CREATE INDEX IF NOT EXISTS attempts_student_idx ON attempts(student_id)\`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS students(id BIGSERIAL PRIMARY KEY, full_name TEXT NOT NULL, university_number TEXT NOT NULL UNIQUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS attempts(id UUID PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), submitted_at TIMESTAMPTZ, score INTEGER, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'in_progress')`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS attempt_answers(id BIGSERIAL PRIMARY KEY, attempt_id UUID NOT NULL REFERENCES attempts(id) ON DELETE CASCADE, question_id INTEGER NOT NULL, answer JSONB NOT NULL, is_correct BOOLEAN NOT NULL, UNIQUE(attempt_id,question_id))`);
+ await pool.query(`CREATE INDEX IF NOT EXISTS attempts_student_idx ON attempts(student_id)`);
 }
 const adminOnly = (req,res,next) => req.session && req.session.admin === true ? next() : res.status(401).json({error:"غير مصرح"});
 app.get("/healthz", async (req,res) => { try { await pool.query("SELECT 1"); res.json({ok:true}); } catch(e) { res.status(503).json({ok:false}); }});
@@ -117,7 +117,7 @@ app.get("/api/admin/summary", adminOnly, async (req,res) => {
  res.json({visits:v.rows[0].count,students:s.rows[0].count,attempts:a.rows[0],average:a.rows[0].completed ? Number(avg.rows[0].average||0) : 0});
 });
 app.get("/api/admin/attempts", adminOnly, async (req,res) => {
- const r=await pool.query(\`SELECT st.full_name,st.university_number,at.id,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC LIMIT 500\`);
+ const r=await pool.query(`SELECT st.full_name,st.university_number,at.id,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC LIMIT 500`);
  res.json(r.rows);
 });
 app.get("/api/admin/attempts/:id", adminOnly, async (req,res) => {
@@ -125,7 +125,7 @@ app.get("/api/admin/attempts/:id", adminOnly, async (req,res) => {
  res.json(r.rows.map(a=>{const q=questions.find(x=>x.id===a.question_id);return {question_id:a.question_id,en:q?.en,ar:q?.ar,student_answer:a.student_answer,correct_answer:q?.answer,is_correct:a.is_correct};}));
 });
 app.get("/api/admin/export.csv", adminOnly, async (req,res) => {
- const r=await pool.query(\`SELECT st.full_name,st.university_number,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC\`);
+ const r=await pool.query(`SELECT st.full_name,st.university_number,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC`);
  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  res.setHeader("Content-Type","text/csv; charset=utf-8"); res.setHeader("Content-Disposition",'attachment; filename="medical-physics-results.csv"');
  res.send("\\uFEFF"+["الاسم,الرقم الجامعي,بداية المحاولة,وقت التسليم,الدرجة,الدرجة الكلية,الحالة",...r.rows.map(x=>[x.full_name,x.university_number,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\\n"));
