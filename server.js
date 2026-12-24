@@ -2134,10 +2134,10 @@ app.get("/api/admin/attempts/:id", adminOnly, async (req,res) => {
  res.json(r.rows.map(a=>{const q=questions.find(x=>x.id===a.question_id) || legacyQuestions.find(x=>x.id===a.question_id);const display=value=>q?.type==="mcq"?(q.options[value] ?? "بدون إجابة"):(value===true?"True":value===false?"False":"بدون إجابة");return {question_id:a.question_id,en:q?.en,ar:q?.ar,student_answer:display(a.student_answer),correct_answer:display(q?.answer),is_correct:a.is_correct};}));
 });
 app.get("/api/admin/export.csv", adminOnly, async (req,res) => {
- const r=await pool.query(`SELECT COALESCE(NULLIF(st.full_name,''),'طالب بدون اسم') AS full_name,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC`);
+ const r=await pool.query(`SELECT COALESCE(NULLIF(st.full_name,''),'طالب بدون اسم') AS full_name,at.model,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC`);
  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  res.setHeader("Content-Type","text/csv; charset=utf-8"); res.setHeader("Content-Disposition",'attachment; filename="medical-physics-results.csv"');
- res.send("\uFEFF"+["الاسم,بداية المحاولة,وقت التسليم,الدرجة,الدرجة الكلية,الحالة",...r.rows.map(x=>[x.full_name,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\n"));
+ res.send("\uFEFF"+["الاسم,النموذج,بداية المحاولة,وقت التسليم,الدرجة,الدرجة الكلية,الحالة",...r.rows.map(x=>[x.full_name,x.model,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\n"));
 });
 app.get("*",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
 init().then(()=>app.listen(process.env.PORT||10000,"0.0.0.0",()=>console.log("Medical Physics Exam ready"))).catch(e=>{console.error(e);process.exit(1);});
