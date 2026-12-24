@@ -9,3 +9,5 @@
 .reviewItem p{margin:8px 0;color:#d9e6ef}
 
 #studentReview{margin-top:26px}#studentReview h2{margin-bottom:8px}.reviewItem p{line-height:1.8}.reviewItem p b{color:#fff}
+
+#modelSelect{width:100%;padding:15px;border-radius:12px;border:1px solid #35546d;background:#081827;color:#fff;font-size:16px;outline:none;cursor:pointer}#modelSelect:focus{border-color:var(--cyan)}.modelNote{margin:-8px 0 2px;font-size:13px}
