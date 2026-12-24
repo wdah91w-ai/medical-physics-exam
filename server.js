@@ -718,6 +718,728 @@ const questions = [
       "موجات ثيتا"
     ],
     "answer": 2
+  },
+  {
+    "id": 136,
+    "type": "mcq",
+    "en": "Nerve tissues and skeletal, cardiac, and smooth muscles are examples of:",
+    "ar": "الأنسجة العصبية والعضلات الهيكلية والقلبية والملساء أمثلة على:",
+    "options": [
+      "Excitable tissues",
+      "Flexible tissues",
+      "Soft tissues",
+      "Hard tissues"
+    ],
+    "optionsAr": [
+      "الأنسجة القابلة للاستثارة",
+      "الأنسجة المرنة",
+      "الأنسجة الرخوة",
+      "الأنسجة الصلبة"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 137,
+    "type": "mcq",
+    "en": "Which device converts a biological signal into an electrical signal during measurement?",
+    "ar": "أي جهاز يحوّل الإشارة الحيوية إلى إشارة كهربائية أثناء القياس؟",
+    "options": [
+      "Biopotential",
+      "Bio-transducer",
+      "Voltmeter",
+      "Electrode gel"
+    ],
+    "optionsAr": [
+      "الجهد الحيوي",
+      "المحوّل الحيوي",
+      "الفولتميتر",
+      "جل الأقطاب"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 138,
+    "type": "mcq",
+    "en": "Which direction of an ECG electrical vector produces a positive deflection?",
+    "ar": "أي اتجاه للمتجه الكهربائي في تخطيط القلب ينتج انحرافًا موجبًا؟",
+    "options": [
+      "Away from the exploring electrode",
+      "Toward the exploring electrode",
+      "Perpendicular to the electrode only",
+      "No vector produces a deflection"
+    ],
+    "optionsAr": [
+      "بعيدًا عن القطب المستكشف",
+      "نحو القطب المستكشف",
+      "عموديًا على القطب فقط",
+      "لا ينتج أي متجه انحرافًا"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 139,
+    "type": "mcq",
+    "en": "Which direction of an ECG electrical vector produces a negative deflection?",
+    "ar": "أي اتجاه للمتجه الكهربائي في تخطيط القلب ينتج انحرافًا سالبًا؟",
+    "options": [
+      "Toward the exploring electrode",
+      "Away from the exploring electrode",
+      "Parallel to the skin surface only",
+      "Toward the reference electrode only"
+    ],
+    "optionsAr": [
+      "نحو القطب المستكشف",
+      "بعيدًا عن القطب المستكشف",
+      "موازيًا لسطح الجلد فقط",
+      "نحو القطب المرجعي فقط"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 140,
+    "type": "mcq",
+    "en": "Which statement best describes the resting cell membrane?",
+    "ar": "أي عبارة تصف غشاء الخلية في حالة الراحة بشكل أفضل؟",
+    "options": [
+      "It is more permeable to potassium than sodium",
+      "It is more permeable to sodium than potassium",
+      "It is equally impermeable to all ions",
+      "It has no electrical potential"
+    ],
+    "optionsAr": [
+      "نفاذيته للبوتاسيوم أكبر من نفاذيته للصوديوم",
+      "نفاذيته للصوديوم أكبر من نفاذيته للبوتاسيوم",
+      "غير منفذ لجميع الأيونات بالتساوي",
+      "لا يوجد عليه جهد كهربائي"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 141,
+    "type": "mcq",
+    "en": "What is the usual paper speed for a standard ECG recording?",
+    "ar": "ما سرعة الورق المعتادة في تسجيل تخطيط القلب القياسي؟",
+    "options": [
+      "10 mm/s",
+      "15 mm/s",
+      "25 mm/s",
+      "30 mm/s"
+    ],
+    "optionsAr": [
+      "10 ملم/ثانية",
+      "15 ملم/ثانية",
+      "25 ملم/ثانية",
+      "30 ملم/ثانية"
+    ],
+    "answer": 2
+  },
+  {
+    "id": 142,
+    "type": "mcq",
+    "en": "How many standard ECG leads are commonly used in a 12-lead ECG?",
+    "ar": "كم عدد المسارات القياسية المستخدمة عادةً في تخطيط القلب ذي 12 مسارًا؟",
+    "options": [
+      "3",
+      "6",
+      "10",
+      "12"
+    ],
+    "optionsAr": [
+      "3",
+      "6",
+      "10",
+      "12"
+    ],
+    "answer": 3
+  },
+  {
+    "id": 143,
+    "type": "mcq",
+    "en": "What happens to EMG signal amplitude and frequency when a skeletal muscle contracts?",
+    "ar": "ماذا يحدث لسعة وتردد إشارة تخطيط كهربية العضل عند انقباض العضلة الهيكلية؟",
+    "options": [
+      "Both generally increase",
+      "Both become zero",
+      "Both always decrease",
+      "Only the paper speed increases"
+    ],
+    "optionsAr": [
+      "يزدادان عمومًا",
+      "يصبحان صفرًا",
+      "ينخفضان دائمًا",
+      "تزداد سرعة الورق فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 144,
+    "type": "mcq",
+    "en": "Which change characterizes depolarization during an action potential?",
+    "ar": "أي تغير يميز إزالة الاستقطاب أثناء جهد الفعل؟",
+    "options": [
+      "The membrane potential moves toward a more positive value",
+      "The membrane potential permanently disappears",
+      "The membrane potential moves only toward a more negative value",
+      "The cell membrane becomes impermeable to all ions"
+    ],
+    "optionsAr": [
+      "يتجه جهد الغشاء نحو قيمة أكثر إيجابية",
+      "يختفي جهد الغشاء نهائيًا",
+      "يتجه جهد الغشاء نحو قيمة أكثر سلبية فقط",
+      "يصبح غشاء الخلية غير منفذ لجميع الأيونات"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 145,
+    "type": "mcq",
+    "en": "Which change characterizes repolarization?",
+    "ar": "أي تغير يميز إعادة الاستقطاب؟",
+    "options": [
+      "The membrane potential returns toward its negative resting value",
+      "The membrane remains permanently positive",
+      "The membrane potential becomes zero forever",
+      "The cell loses all ion channels"
+    ],
+    "optionsAr": [
+      "يعود جهد الغشاء باتجاه قيمة الراحة السالبة",
+      "يبقى الغشاء موجبًا بشكل دائم",
+      "يصبح جهد الغشاء صفرًا إلى الأبد",
+      "تفقد الخلية جميع قنوات الأيونات"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 146,
+    "type": "mcq",
+    "en": "What does the Nernst equation calculate?",
+    "ar": "ماذا تحسب معادلة نيرنست؟",
+    "options": [
+      "Equilibrium potential for a particular ion",
+      "The equilibrium potential of all ions together",
+      "The speed of nerve conduction",
+      "The resistance of an ECG cable"
+    ],
+    "optionsAr": [
+      "جهد الاتزان لأيون معين",
+      "جهد اتزان جميع الأيونات مجتمعة",
+      "سرعة توصيل العصب",
+      "مقاومة سلك تخطيط القلب"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 147,
+    "type": "mcq",
+    "en": "What is the main use of the Goldman-Hodgkin-Katz equation?",
+    "ar": "ما الاستخدام الأساسي لمعادلة جولدمان-هودجكن-كاتز؟",
+    "options": [
+      "Estimating membrane potential considering multiple ions and their permeabilities",
+      "Calculating the equilibrium potential of one ion only",
+      "Measuring blood pressure",
+      "Determining X-ray wavelength only"
+    ],
+    "optionsAr": [
+      "تقدير جهد الغشاء مع مراعاة عدة أيونات ونفاذيتها",
+      "حساب جهد اتزان أيون واحد فقط",
+      "قياس ضغط الدم",
+      "تحديد الطول الموجي للأشعة السينية فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 148,
+    "type": "mcq",
+    "en": "The characteristic (line) X-ray spectrum depends mainly on:",
+    "ar": "يعتمد طيف الأشعة السينية المميز (الخطي) بشكل رئيسي على:",
+    "options": [
+      "The target material",
+      "The patient's age",
+      "The ECG paper speed",
+      "The room temperature"
+    ],
+    "optionsAr": [
+      "مادة الهدف",
+      "عمر المريض",
+      "سرعة ورق تخطيط القلب",
+      "درجة حرارة الغرفة"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 149,
+    "type": "mcq",
+    "en": "The continuous X-ray spectrum is mainly associated with:",
+    "ar": "يرتبط طيف الأشعة السينية المستمر بشكل رئيسي بـ:",
+    "options": [
+      "Bremsstrahlung radiation from electron deceleration",
+      "Only the characteristic energy levels of target atoms",
+      "Radioactive decay in the patient",
+      "Visible light reflection"
+    ],
+    "optionsAr": [
+      "إشعاع الفرملة الناتج عن تباطؤ الإلكترونات",
+      "مستويات الطاقة المميزة لذرات الهدف فقط",
+      "الاضمحلال الإشعاعي داخل المريض",
+      "انعكاس الضوء المرئي"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 150,
+    "type": "mcq",
+    "en": "Which component detects X-rays in a modern CT scanner instead of conventional film?",
+    "ar": "أي مكوّن يكتشف الأشعة السينية في جهاز التصوير المقطعي الحديث بدلًا من الفيلم التقليدي؟",
+    "options": [
+      "Digital detector array",
+      "ECG electrodes",
+      "MRI receiver coil only",
+      "Thermometer"
+    ],
+    "optionsAr": [
+      "مصفوفة كواشف رقمية",
+      "أقطاب تخطيط القلب",
+      "ملف استقبال الرنين المغناطيسي فقط",
+      "مقياس الحرارة"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 151,
+    "type": "mcq",
+    "en": "Which set lists major components of a CT scanner?",
+    "ar": "أي مجموعة تذكر المكونات الرئيسية لجهاز التصوير المقطعي المحوسب؟",
+    "options": [
+      "X-ray tube, detector array, gantry, and computer system",
+      "Anode and cathode only",
+      "Magnet and radio antenna only",
+      "Electrodes and amplifier only"
+    ],
+    "optionsAr": [
+      "أنبوب الأشعة السينية ومصفوفة الكواشف والقنطرة ونظام الحاسوب",
+      "المصعد والمهبط فقط",
+      "مغناطيس وهوائي راديو فقط",
+      "أقطاب ومضخم فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 152,
+    "type": "mcq",
+    "en": "During a CT scan, the patient table moves through which part of the scanner?",
+    "ar": "أثناء التصوير المقطعي، يتحرك سرير المريض عبر أي جزء من الجهاز؟",
+    "options": [
+      "Gantry",
+      "Cathode",
+      "EEG cap",
+      "Ophthalmoscope"
+    ],
+    "optionsAr": [
+      "القنطرة",
+      "المهبط",
+      "غطاء تخطيط الدماغ",
+      "منظار العين"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 153,
+    "type": "mcq",
+    "en": "Which MRI feature is generally an advantage compared with X-ray imaging?",
+    "ar": "أي خاصية في الرنين المغناطيسي تُعد ميزة عامة مقارنة بالتصوير بالأشعة السينية؟",
+    "options": [
+      "Better soft-tissue contrast",
+      "Uses ionizing X-rays",
+      "Always has a shorter scan time",
+      "Best for showing all bone fractures"
+    ],
+    "optionsAr": [
+      "تباين أفضل للأنسجة الرخوة",
+      "يستخدم الأشعة السينية المؤينة",
+      "مدة فحصه أقصر دائمًا",
+      "الأفضل دائمًا لإظهار جميع كسور العظام"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 154,
+    "type": "mcq",
+    "en": "Which is a common disadvantage of MRI?",
+    "ar": "أي مما يلي يُعد عيبًا شائعًا للتصوير بالرنين المغناطيسي؟",
+    "options": [
+      "Longer scanning time",
+      "Uses no magnetic field",
+      "Cannot produce images",
+      "Always uses ionizing radiation"
+    ],
+    "optionsAr": [
+      "طول مدة الفحص",
+      "لا يستخدم مجالًا مغناطيسيًا",
+      "لا يستطيع إنتاج صور",
+      "يستخدم دائمًا إشعاعًا مؤينًا"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 155,
+    "type": "mcq",
+    "en": "Which statement about MRI image formation is correct?",
+    "ar": "أي عبارة صحيحة عن تكوين صورة الرنين المغناطيسي؟",
+    "options": [
+      "Signals emitted by the patient are used to reconstruct the image",
+      "The image is formed only by X-ray film",
+      "No signal is received from the patient",
+      "The image is formed by ECG paper"
+    ],
+    "optionsAr": [
+      "تُستخدم الإشارات المنبعثة من المريض لإعادة بناء الصورة",
+      "تتكون الصورة فقط بواسطة فيلم الأشعة السينية",
+      "لا تُستقبل أي إشارة من المريض",
+      "تتكون الصورة بواسطة ورق تخطيط القلب"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 156,
+    "type": "mcq",
+    "en": "Which statement about EEG electrodes is correct?",
+    "ar": "أي عبارة صحيحة عن أقطاب تخطيط كهربية الدماغ؟",
+    "options": [
+      "They are attached to the scalp and connected to an EEG recorder",
+      "They are placed inside the heart",
+      "They are used only to measure temperature",
+      "They are attached to the X-ray tube"
+    ],
+    "optionsAr": [
+      "تُثبت على فروة الرأس وتُوصل بجهاز تسجيل تخطيط الدماغ",
+      "توضع داخل القلب",
+      "تستخدم فقط لقياس الحرارة",
+      "تثبت على أنبوب الأشعة السينية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 157,
+    "type": "mcq",
+    "en": "Which statement best describes the relationship between EEG and complex brain functions such as thought and emotions?",
+    "ar": "أي عبارة تصف العلاقة بين تخطيط الدماغ والوظائف المعقدة كالتفكير والعواطف بشكل أفضل؟",
+    "options": [
+      "EEG patterns do not directly explain many complex functions in a simple one-to-one way",
+      "EEG directly identifies every thought",
+      "EEG measures emotions with perfect specificity",
+      "EEG replaces all neurological assessment"
+    ],
+    "optionsAr": [
+      "أنماط تخطيط الدماغ لا تفسر كثيرًا من الوظائف المعقدة بشكل مباشر وبسيط",
+      "يحدد تخطيط الدماغ كل فكرة مباشرة",
+      "يقيس العواطف بدقة مطلقة",
+      "يستبدل جميع التقييمات العصبية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 158,
+    "type": "mcq",
+    "en": "What is the approximate wavelength range of visible light detected by the human eye?",
+    "ar": "ما المدى التقريبي للأطوال الموجية للضوء المرئي الذي تميزه العين البشرية؟",
+    "options": [
+      "100–300 nm",
+      "400–700 nm",
+      "700–1000 nm",
+      "1000–1500 nm"
+    ],
+    "optionsAr": [
+      "100–300 نانومتر",
+      "400–700 نانومتر",
+      "700–1000 نانومتر",
+      "1000–1500 نانومتر"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 159,
+    "type": "mcq",
+    "en": "How does light generally travel through transparent materials?",
+    "ar": "كيف ينتقل الضوء عمومًا عبر المواد الشفافة؟",
+    "options": [
+      "It can propagate through them",
+      "It cannot pass through them",
+      "It always becomes sound",
+      "It is completely absorbed in every case"
+    ],
+    "optionsAr": [
+      "يمكنه الانتشار خلالها",
+      "لا يمكنه المرور خلالها",
+      "يتحول دائمًا إلى صوت",
+      "يُمتص بالكامل في جميع الحالات"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 160,
+    "type": "mcq",
+    "en": "What is the approximate speed of light in vacuum?",
+    "ar": "ما السرعة التقريبية للضوء في الفراغ؟",
+    "options": [
+      "3 × 10^6 m/s",
+      "3 × 10^8 m/s",
+      "3 × 10^10 m/s",
+      "3 × 10^5 m/s"
+    ],
+    "optionsAr": [
+      "3 × 10^6 متر/ثانية",
+      "3 × 10^8 متر/ثانية",
+      "3 × 10^10 متر/ثانية",
+      "3 × 10^5 متر/ثانية"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 161,
+    "type": "mcq",
+    "en": "Compared with its speed in vacuum, light travels through glass at a speed that is generally:",
+    "ar": "مقارنة بسرعته في الفراغ، تكون سرعة الضوء في الزجاج عمومًا:",
+    "options": [
+      "Lower",
+      "Higher",
+      "Exactly the same",
+      "Zero"
+    ],
+    "optionsAr": [
+      "أقل",
+      "أعلى",
+      "مساوية تمامًا",
+      "صفرًا"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 162,
+    "type": "mcq",
+    "en": "Which use of ultraviolet (UV) light is described in medical physics?",
+    "ar": "أي استخدام للأشعة فوق البنفسجية (UV) يرد في الفيزياء الطبية؟",
+    "options": [
+      "Disinfection due to germicidal properties",
+      "Recording ECG signals",
+      "Measuring blood pressure",
+      "Producing MRI magnetic fields"
+    ],
+    "optionsAr": [
+      "التطهير بسبب خصائصها المبيدة للجراثيم",
+      "تسجيل إشارات تخطيط القلب",
+      "قياس ضغط الدم",
+      "إنتاج المجالات المغناطيسية للرنين"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 163,
+    "type": "mcq",
+    "en": "Specific wavelengths of UV light may be used in phototherapy for conditions such as:",
+    "ar": "يمكن استخدام أطوال موجية محددة من الأشعة فوق البنفسجية في العلاج الضوئي لحالات مثل:",
+    "options": [
+      "Psoriasis and eczema",
+      "Bone fractures",
+      "Heart rhythm disorders only",
+      "Hearing loss"
+    ],
+    "optionsAr": [
+      "الصدفية والأكزيما",
+      "كسور العظام",
+      "اضطرابات نظم القلب فقط",
+      "فقدان السمع"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 164,
+    "type": "mcq",
+    "en": "Which is a medical application of lasers?",
+    "ar": "أي مما يلي يُعد تطبيقًا طبيًا لليزر؟",
+    "options": [
+      "Precise cutting in surgical procedures",
+      "Measuring body temperature only",
+      "Recording brain waves",
+      "Producing X-rays in all scanners"
+    ],
+    "optionsAr": [
+      "القطع الدقيق في الإجراءات الجراحية",
+      "قياس حرارة الجسم فقط",
+      "تسجيل موجات الدماغ",
+      "إنتاج الأشعة السينية في جميع أجهزة التصوير"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 165,
+    "type": "mcq",
+    "en": "Which statement about an endoscope is correct?",
+    "ar": "أي عبارة صحيحة عن المنظار الداخلي؟",
+    "options": [
+      "It is a long, thin, flexible tube that may contain a light and video camera",
+      "It measures blood pressure",
+      "It records heart electrical activity",
+      "It measures the wavelength of X-rays"
+    ],
+    "optionsAr": [
+      "أنبوب طويل ورفيع ومرن قد يحتوي على ضوء وكاميرا فيديو",
+      "يقيس ضغط الدم",
+      "يسجل النشاط الكهربائي للقلب",
+      "يقيس الطول الموجي للأشعة السينية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 166,
+    "type": "mcq",
+    "en": "Which structure is examined using an ophthalmoscope?",
+    "ar": "أي تركيب يُفحص باستخدام منظار العين؟",
+    "options": [
+      "Retina, optic nerve, and retinal blood vessels",
+      "Ear canal and eardrum",
+      "Stomach cavity",
+      "Skeletal muscle electrical activity"
+    ],
+    "optionsAr": [
+      "الشبكية والعصب البصري والأوعية الدموية في العين",
+      "قناة الأذن وطبلة الأذن",
+      "تجويف المعدة",
+      "النشاط الكهربائي للعضلات الهيكلية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 167,
+    "type": "mcq",
+    "en": "Which structure is examined using an otoscope?",
+    "ar": "أي تركيب يُفحص باستخدام منظار الأذن؟",
+    "options": [
+      "Ear canal and eardrum",
+      "Retina and optic nerve",
+      "Heart chambers",
+      "Brain cortex"
+    ],
+    "optionsAr": [
+      "قناة الأذن وطبلة الأذن",
+      "الشبكية والعصب البصري",
+      "حجرات القلب",
+      "قشرة الدماغ"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 168,
+    "type": "mcq",
+    "en": "What is total internal reflection?",
+    "ar": "ما المقصود بالانعكاس الداخلي الكلي؟",
+    "options": [
+      "Reflection at a boundary when light in a denser medium hits a less dense medium above the critical angle",
+      "Bending of light into a denser medium at any angle",
+      "Absorption of all light by a material",
+      "Diffraction around an obstacle"
+    ],
+    "optionsAr": [
+      "انعكاس الضوء عند حد فاصل من وسط أعلى كثافة إلى وسط أقل كثافة بزاوية تتجاوز الزاوية الحرجة",
+      "انحناء الضوء إلى وسط أعلى كثافة عند أي زاوية",
+      "امتصاص المادة لكل الضوء",
+      "حيود الضوء حول عائق"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 169,
+    "type": "mcq",
+    "en": "Which statement correctly compares soft and hard tissues on a conventional X-ray film?",
+    "ar": "أي عبارة تقارن بشكل صحيح بين ظهور الأنسجة الرخوة والصلبة على فيلم الأشعة التقليدي؟",
+    "options": [
+      "Soft tissues allow more X-rays through and tend to appear darker; hard tissues absorb more and appear whiter",
+      "Hard tissues allow all X-rays through and appear darker",
+      "Both always appear identical",
+      "Soft tissues absorb all X-rays and appear white"
+    ],
+    "optionsAr": [
+      "تسمح الأنسجة الرخوة بمرور أشعة أكثر فتبدو أغمق، بينما تمتص الأنسجة الصلبة أكثر فتبدو أفتح",
+      "تسمح الأنسجة الصلبة بمرور كل الأشعة وتبدو أغمق",
+      "يظهر النوعان متطابقين دائمًا",
+      "تمتص الأنسجة الرخوة كل الأشعة وتبدو بيضاء"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 170,
+    "type": "mcq",
+    "en": "Which statement about the cell membrane is correct?",
+    "ar": "أي عبارة صحيحة عن غشاء الخلية؟",
+    "options": [
+      "It behaves electrically like a capacitor",
+      "It behaves only like a thermometer",
+      "It has no role in electrical potential",
+      "It is identical to an ammeter"
+    ],
+    "optionsAr": [
+      "يتصرف كهربائيًا مثل المكثف",
+      "يتصرف فقط مثل مقياس الحرارة",
+      "ليس له دور في الجهد الكهربائي",
+      "مطابق للأميتر"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 171,
+    "type": "mcq",
+    "en": "Which instrument is used to measure blood pressure in the supplied exam questions?",
+    "ar": "أي جهاز يُستخدم لقياس ضغط الدم في أسئلة الاختبار المرفقة؟",
+    "options": [
+      "Tensiometer",
+      "Thermometer",
+      "Voltmeter",
+      "Ophthalmoscope"
+    ],
+    "optionsAr": [
+      "مقياس الضغط",
+      "مقياس الحرارة",
+      "الفولتميتر",
+      "منظار العين"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 172,
+    "type": "mcq",
+    "en": "Which unit is commonly used to express physiological blood pressure?",
+    "ar": "ما الوحدة الشائعة للتعبير عن ضغط الدم فسيولوجيًا؟",
+    "options": [
+      "mm Hg",
+      "mm/s",
+      "N/m² only",
+      "Pulse/min"
+    ],
+    "optionsAr": [
+      "ملم زئبق",
+      "ملم/ثانية",
+      "نيوتن/متر² فقط",
+      "نبضة/دقيقة"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 173,
+    "type": "mcq",
+    "en": "Which test exposes part of the body to a small dose of ionizing radiation?",
+    "ar": "أي فحص يعرّض جزءًا من الجسم لجرعة صغيرة من الإشعاع المؤين؟",
+    "options": [
+      "X-ray examination",
+      "MRI",
+      "Endoscopy",
+      "Ultrasound"
+    ],
+    "optionsAr": [
+      "فحص الأشعة السينية",
+      "الرنين المغناطيسي",
+      "التنظير الداخلي",
+      "الموجات فوق الصوتية"
+    ],
+    "answer": 0
   }
 ];
 
