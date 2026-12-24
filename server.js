@@ -68,7 +68,7 @@ app.post("/api/visit", async (req,res) => { const ip = String(req.ip || "").slic
 app.get("/api/questions", (req,res) => res.json(questions.map(({answer,...q})=>q)));
 app.post("/api/start", async (req,res) => {
  const rawName = req.body && typeof req.body.fullName === "string" ? req.body.fullName : "";
- const fullName = rawName.trim().replace(/\\s+/g," ");
+ const fullName = rawName.trim().replace(/\s+/g," ");
  if (fullName.length > 120) return res.status(400).json({error:"الاسم طويل جدًا. اختصره من فضلك."});
  const client = await pool.connect();
  try {
@@ -130,7 +130,7 @@ app.get("/api/admin/export.csv", adminOnly, async (req,res) => {
  const r=await pool.query(`SELECT COALESCE(NULLIF(st.full_name,''),'طالب بدون اسم') AS full_name,at.started_at,at.submitted_at,at.score,at.total,at.status FROM attempts at JOIN students st ON st.id=at.student_id ORDER BY at.started_at DESC`);
  const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
  res.setHeader("Content-Type","text/csv; charset=utf-8"); res.setHeader("Content-Disposition",'attachment; filename="medical-physics-results.csv"');
- res.send("\\uFEFF"+["الاسم,بداية المحاولة,وقت التسليم,الدرجة,الدرجة الكلية,الحالة",...r.rows.map(x=>[x.full_name,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\\n"));
+ res.send("\uFEFF"+["الاسم,بداية المحاولة,وقت التسليم,الدرجة,الدرجة الكلية,الحالة",...r.rows.map(x=>[x.full_name,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\n"));
 });
 app.get("*",(req,res)=>res.sendFile(path.join(__dirname,"public","index.html")));
 init().then(()=>app.listen(process.env.PORT||10000,"0.0.0.0",()=>console.log("Medical Physics Exam ready"))).catch(e=>{console.error(e);process.exit(1);});
