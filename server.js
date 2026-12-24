@@ -114,19 +114,19 @@ const questions = [
   {
     "id": 104,
     "type": "mcq",
-    "en": "The difference in electrical potential between the inner and outer sides of a cell membrane is:",
-    "ar": "فرق الجهد الكهربائي بين الجانبين الداخلي والخارجي لغشاء الخلية هو:",
+    "en": "The potential difference across the cell membrane caused by ions inside and outside the cell when there is no stimulus is:",
+    "ar": "فرق الجهد عبر غشاء الخلية الناتج عن الأيونات داخل الخلية وخارجها عند عدم وجود محفز هو:",
     "options": [
-      "Membrane potential",
-      "Blood pressure",
-      "Body temperature",
-      "All of them"
+      "Resting membrane potential",
+      "Action potential",
+      "Electrical signal",
+      "Polarization"
     ],
     "optionsAr": [
-      "جهد الغشاء",
-      "ضغط الدم",
-      "درجة حرارة الجسم",
-      "جميع ما سبق"
+      "جهد الغشاء أثناء الراحة",
+      "جهد الفعل",
+      "إشارة كهربائية",
+      "الاستقطاب"
     ],
     "answer": 0
   },
@@ -399,25 +399,6 @@ const questions = [
   {
     "id": 119,
     "type": "mcq",
-    "en": "In ECG, an electrical vector directed toward the exploring electrode causes:",
-    "ar": "في تخطيط القلب، اتجاه المتجه الكهربائي نحو القطب المستكشف يسبب:",
-    "options": [
-      "Negative deflection",
-      "Positive deflection",
-      "Normal deflection",
-      "None"
-    ],
-    "optionsAr": [
-      "انحرافًا سالبًا",
-      "انحرافًا موجبًا",
-      "انحرافًا طبيعيًا",
-      "لا شيء مما سبق"
-    ],
-    "answer": 1
-  },
-  {
-    "id": 120,
-    "type": "mcq",
     "en": "Which electrode in an X-ray tube is negatively charged and produces free electrons by thermionic emission?",
     "ar": "أي قطب في أنبوب الأشعة السينية سالب الشحنة وينتج إلكترونات حرة بالتسخين؟",
     "options": [
@@ -435,7 +416,7 @@ const questions = [
     "answer": 1
   },
   {
-    "id": 121,
+    "id": 120,
     "type": "mcq",
     "en": "X-rays are more energetic than:",
     "ar": "الأشعة السينية أكثر طاقة من:",
@@ -454,7 +435,7 @@ const questions = [
     "answer": 0
   },
   {
-    "id": 122,
+    "id": 121,
     "type": "mcq",
     "en": "When hard tissues absorb X-rays, the exposed film appears as:",
     "ar": "عندما تمتص الأنسجة الصلبة الأشعة السينية، يظهر الفيلم على شكل:",
@@ -473,7 +454,7 @@ const questions = [
     "answer": 1
   },
   {
-    "id": 123,
+    "id": 122,
     "type": "mcq",
     "en": "The technique used to evaluate and record the electrical activity produced by skeletal muscles is:",
     "ar": "التقنية المستخدمة لتقييم وتسجيل النشاط الكهربائي الناتج عن العضلات الهيكلية هي:",
@@ -492,7 +473,7 @@ const questions = [
     "answer": 1
   },
   {
-    "id": 124,
+    "id": 123,
     "type": "mcq",
     "en": "In EEG, low-frequency waves produced when a person is drowsy are:",
     "ar": "في تخطيط الدماغ، الموجات منخفضة التردد التي تظهر عندما يكون الشخص في حالة نعاس هي:",
@@ -511,7 +492,7 @@ const questions = [
     "answer": 3
   },
   {
-    "id": 125,
+    "id": 124,
     "type": "mcq",
     "en": "Which factors may affect an EEG reading?",
     "ar": "أي من العوامل التالية قد تؤثر في قراءة تخطيط كهربية الدماغ؟",
@@ -530,7 +511,7 @@ const questions = [
     "answer": 3
   },
   {
-    "id": 126,
+    "id": 125,
     "type": "mcq",
     "en": "The phenomenon in which light rebounds after striking an object is:",
     "ar": "ظاهرة ارتداد الضوء بعد اصطدامه بجسم ما هي:",
@@ -549,7 +530,7 @@ const questions = [
     "answer": 1
   },
   {
-    "id": 127,
+    "id": 126,
     "type": "mcq",
     "en": "The bending of light as it passes from one transparent material to another with a different optical density is:",
     "ar": "انحناء الضوء عند انتقاله من مادة شفافة إلى أخرى ذات كثافة ضوئية مختلفة يُسمى:",
@@ -568,7 +549,7 @@ const questions = [
     "answer": 0
   },
   {
-    "id": 128,
+    "id": 127,
     "type": "mcq",
     "en": "A medical device used to examine the inside of a hollow organ or body cavity is:",
     "ar": "الجهاز الطبي المستخدم لفحص الجزء الداخلي من عضو أجوف أو تجويف داخل الجسم هو:",
@@ -587,7 +568,7 @@ const questions = [
     "answer": 0
   },
   {
-    "id": 129,
+    "id": 128,
     "type": "mcq",
     "en": "Which device uses visible light to examine the retina, optic nerve, and blood vessels inside the eye?",
     "ar": "أي جهاز يستخدم الضوء المرئي لفحص الشبكية والعصب البصري والأوعية الدموية داخل العين؟",
@@ -606,7 +587,7 @@ const questions = [
     "answer": 2
   },
   {
-    "id": 130,
+    "id": 129,
     "type": "mcq",
     "en": "Which device uses visible light to examine the ear canal and eardrum?",
     "ar": "أي جهاز يستخدم الضوء المرئي لفحص قناة الأذن وطبلة الأذن؟",
@@ -625,7 +606,7 @@ const questions = [
     "answer": 1
   },
   {
-    "id": 131,
+    "id": 130,
     "type": "mcq",
     "en": "Total internal reflection occurs when light travels in an optically denser material and reaches a boundary with a less dense material at an angle greater than the critical angle. This phenomenon is:",
     "ar": "يحدث الانعكاس الداخلي الكلي عندما ينتقل الضوء في مادة أعلى كثافة ضوئية ويصل إلى حد فاصل مع مادة أقل كثافة بزاوية أكبر من الزاوية الحرجة. تُسمى هذه الظاهرة:",
@@ -644,7 +625,7 @@ const questions = [
     "answer": 2
   },
   {
-    "id": 132,
+    "id": 131,
     "type": "mcq",
     "en": "What is the commonly used physiological unit for measuring blood pressure?",
     "ar": "ما الوحدة الفسيولوجية الشائعة لقياس ضغط الدم؟",
@@ -663,7 +644,7 @@ const questions = [
     "answer": 3
   },
   {
-    "id": 133,
+    "id": 132,
     "type": "mcq",
     "en": "Which painless medical test exposes a part of the body to a small dose of ionizing radiation?",
     "ar": "أي فحص طبي غير مؤلم يعرّض جزءًا من الجسم لجرعة صغيرة من الإشعاع المؤين؟",
@@ -682,7 +663,7 @@ const questions = [
     "answer": 2
   },
   {
-    "id": 134,
+    "id": 133,
     "type": "mcq",
     "en": "The cell membrane acts electrically as a:",
     "ar": "يعمل غشاء الخلية من الناحية الكهربائية بوصفه:",
@@ -699,25 +680,6 @@ const questions = [
       "أميتر"
     ],
     "answer": 2
-  },
-  {
-    "id": 135,
-    "type": "mcq",
-    "en": "The potential difference across the cell membrane caused by ions inside and outside the cell when there is no stimulus is:",
-    "ar": "فرق الجهد عبر غشاء الخلية الناتج عن الأيونات داخل الخلية وخارجها عند عدم وجود محفز هو:",
-    "options": [
-      "Resting membrane potential",
-      "Action potential",
-      "Electrical signal",
-      "Polarization"
-    ],
-    "optionsAr": [
-      "جهد الغشاء أثناء الراحة",
-      "جهد الفعل",
-      "إشارة كهربائية",
-      "الاستقطاب"
-    ],
-    "answer": 0
   }
 ];
 
