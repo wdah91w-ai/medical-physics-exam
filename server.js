@@ -1440,6 +1440,386 @@ const questions = [
       "الموجات فوق الصوتية"
     ],
     "answer": 0
+  },
+  {
+    "id": 174,
+    "type": "mcq",
+    "en": "Which factor is listed in Model B as potentially affecting an EEG reading?",
+    "ar": "أي عامل ورد في النموذج (B) بوصفه عاملًا قد يؤثر في قراءة تخطيط الدماغ؟",
+    "options": [
+      "Breathing, sweating, or flashing lights",
+      "Hair color only",
+      "Height only",
+      "Handedness only"
+    ],
+    "optionsAr": [
+      "التنفس أو التعرق أو الأضواء الوامضة",
+      "لون الشعر فقط",
+      "الطول فقط",
+      "استخدام اليد اليمنى أو اليسرى فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 175,
+    "type": "mcq",
+    "en": "Which factor is listed in Model A as potentially affecting an EEG reading?",
+    "ar": "أي عامل ورد في النموذج (A) بوصفه عاملًا قد يؤثر في قراءة تخطيط الدماغ؟",
+    "options": [
+      "Oily hair, low blood sugar, and caffeine consumption",
+      "Eye color and shoe size",
+      "Blood group only",
+      "Bone length only"
+    ],
+    "optionsAr": [
+      "الشعر الدهني وانخفاض سكر الدم وتناول الكافيين",
+      "لون العين ومقاس الحذاء",
+      "فصيلة الدم فقط",
+      "طول العظام فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 176,
+    "type": "mcq",
+    "en": "Which statement about the ECG paper speed is correct according to the standard value emphasized in the exams?",
+    "ar": "أي عبارة صحيحة عن سرعة ورق تخطيط القلب وفق القيمة القياسية التي تؤكدها الاختبارات؟",
+    "options": [
+      "The usual speed is 25 mm/s",
+      "The usual speed is 30 mm/s",
+      "The usual speed is 50 cm/s",
+      "The speed is unrelated to time"
+    ],
+    "optionsAr": [
+      "السرعة المعتادة 25 ملم/ثانية",
+      "السرعة المعتادة 30 ملم/ثانية",
+      "السرعة المعتادة 50 سم/ثانية",
+      "السرعة لا علاقة لها بالزمن"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 177,
+    "type": "mcq",
+    "en": "How many leads are used in a standard 12-lead ECG system?",
+    "ar": "كم مسارًا يستخدم نظام تخطيط القلب القياسي ذي 12 مسارًا؟",
+    "options": [
+      "10",
+      "12",
+      "20",
+      "3"
+    ],
+    "optionsAr": [
+      "10",
+      "12",
+      "20",
+      "3"
+    ],
+    "answer": 1
+  },
+  {
+    "id": 178,
+    "type": "mcq",
+    "en": "Which ion is the cell membrane especially permeable to at rest?",
+    "ar": "لأي أيون يكون غشاء الخلية عالي النفاذية بشكل خاص أثناء الراحة؟",
+    "options": [
+      "Potassium (K⁺)",
+      "Sodium (Na⁺)",
+      "Calcium (Ca²⁺)",
+      "Chloride only"
+    ],
+    "optionsAr": [
+      "البوتاسيوم (K⁺)",
+      "الصوديوم (Na⁺)",
+      "الكالسيوم (Ca²⁺)",
+      "الكلوريد فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 179,
+    "type": "mcq",
+    "en": "What is the usual direction of potassium diffusion through K⁺ leak channels at rest?",
+    "ar": "ما الاتجاه المعتاد لانتشار البوتاسيوم عبر قنوات تسرب K⁺ أثناء الراحة؟",
+    "options": [
+      "From inside the cell to outside",
+      "From outside the cell to inside",
+      "No potassium moves",
+      "Only into the nucleus"
+    ],
+    "optionsAr": [
+      "من داخل الخلية إلى خارجها",
+      "من خارج الخلية إلى داخلها",
+      "لا يتحرك البوتاسيوم",
+      "إلى داخل النواة فقط"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 180,
+    "type": "mcq",
+    "en": "Which statement about biological signals is most accurate?",
+    "ar": "أي عبارة عن الإشارات الحيوية هي الأدق؟",
+    "options": [
+      "They often contain noise",
+      "They are always perfectly pure",
+      "They never require amplification",
+      "They cannot be measured"
+    ],
+    "optionsAr": [
+      "غالبًا ما تحتوي على ضوضاء أو تشويش",
+      "تكون نقية تمامًا دائمًا",
+      "لا تحتاج أبدًا إلى تضخيم",
+      "لا يمكن قياسها"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 181,
+    "type": "mcq",
+    "en": "When a skeletal muscle is at rest, its EMG signal is generally:",
+    "ar": "عندما تكون العضلة الهيكلية في حالة راحة، تكون إشارة تخطيط كهربية العضل عمومًا:",
+    "options": [
+      "Lower in amplitude and activity than during contraction",
+      "Always higher than during contraction",
+      "Identical to an ECG",
+      "A measure of blood pressure"
+    ],
+    "optionsAr": [
+      "أقل في السعة والنشاط منها أثناء الانقباض",
+      "أعلى دائمًا منها أثناء الانقباض",
+      "مطابقة لتخطيط القلب",
+      "مقياسًا لضغط الدم"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 182,
+    "type": "mcq",
+    "en": "Which description of depolarization is correct?",
+    "ar": "أي وصف لإزالة الاستقطاب صحيح؟",
+    "options": [
+      "The membrane potential shifts from negative toward positive",
+      "The membrane potential shifts from positive toward negative",
+      "The membrane stays permanently polarized without change",
+      "It is the same as optical reflection"
+    ],
+    "optionsAr": [
+      "يتحول جهد الغشاء من السالب باتجاه الموجب",
+      "يتحول جهد الغشاء من الموجب باتجاه السالب",
+      "يبقى الغشاء مستقطبًا دون تغير دائمًا",
+      "هي نفسها الانعكاس الضوئي"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 183,
+    "type": "mcq",
+    "en": "Which equation is used to calculate the equilibrium potential of an individual ion?",
+    "ar": "أي معادلة تُستخدم لحساب جهد اتزان أيون منفرد؟",
+    "options": [
+      "Nernst equation",
+      "Goldman equation",
+      "Newton's law",
+      "Beer-Lambert law"
+    ],
+    "optionsAr": [
+      "معادلة نيرنست",
+      "معادلة جولدمان",
+      "قانون نيوتن",
+      "قانون بير-لامبرت"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 184,
+    "type": "mcq",
+    "en": "Which equation considers the permeabilities and concentrations of multiple ions when estimating membrane potential?",
+    "ar": "أي معادلة تراعي نفاذية وتركيز عدة أيونات عند تقدير جهد الغشاء؟",
+    "options": [
+      "Goldman-Hodgkin-Katz equation",
+      "Nernst equation for one ion only",
+      "Ohm's law only",
+      "Snell's law"
+    ],
+    "optionsAr": [
+      "معادلة جولدمان-هودجكن-كاتز",
+      "معادلة نيرنست لأيون واحد فقط",
+      "قانون أوم فقط",
+      "قانون سنيل"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 185,
+    "type": "mcq",
+    "en": "Which type of X-ray spectrum has wavelengths characteristic of the target material?",
+    "ar": "أي نوع من أطياف الأشعة السينية يمتلك أطوالًا موجية مميزة لمادة الهدف؟",
+    "options": [
+      "Characteristic line spectrum",
+      "Continuous spectrum only",
+      "Visible spectrum",
+      "Ultrasound spectrum"
+    ],
+    "optionsAr": [
+      "الطيف الخطي المميز",
+      "الطيف المستمر فقط",
+      "الطيف المرئي",
+      "طيف الموجات فوق الصوتية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 186,
+    "type": "mcq",
+    "en": "Which statement about the continuous X-ray spectrum is correct?",
+    "ar": "أي عبارة صحيحة عن طيف الأشعة السينية المستمر؟",
+    "options": [
+      "Its shape/range is not determined by the target's characteristic atomic lines in the same way as the line spectrum",
+      "It consists only of characteristic lines",
+      "It is produced by visible light reflection",
+      "It is identical to an EEG trace"
+    ],
+    "optionsAr": [
+      "لا تحدده الخطوط الذرية المميزة لمادة الهدف بالطريقة نفسها التي تحدد بها الطيف الخطي",
+      "يتكون فقط من خطوط مميزة",
+      "ينتج عن انعكاس الضوء المرئي",
+      "يطابق تخطيط الدماغ"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 187,
+    "type": "mcq",
+    "en": "Which of the following is a disadvantage of MRI rather than an advantage?",
+    "ar": "أي مما يلي يُعد عيبًا في الرنين المغناطيسي وليس ميزة؟",
+    "options": [
+      "Long scanning time",
+      "Good soft-tissue contrast",
+      "No ionizing X-rays",
+      "Detailed soft-tissue imaging"
+    ],
+    "optionsAr": [
+      "طول مدة الفحص",
+      "التباين الجيد للأنسجة الرخوة",
+      "عدم استخدام الأشعة السينية المؤينة",
+      "التصوير التفصيلي للأنسجة الرخوة"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 188,
+    "type": "mcq",
+    "en": "Which statement about the MRI patient position is correct?",
+    "ar": "أي عبارة صحيحة عن وضع المريض في فحص الرنين المغناطيسي؟",
+    "options": [
+      "The patient is positioned within the scanner's strong magnetic field",
+      "The patient is never exposed to a magnetic field",
+      "The patient is placed inside an X-ray tube",
+      "The patient must stand outside the scanner"
+    ],
+    "optionsAr": [
+      "يوضع المريض داخل المجال المغناطيسي القوي للجهاز",
+      "لا يتعرض المريض لمجال مغناطيسي مطلقًا",
+      "يوضع المريض داخل أنبوب الأشعة السينية",
+      "يجب أن يقف المريض خارج الجهاز"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 189,
+    "type": "mcq",
+    "en": "Which imaging method generally provides better soft-tissue contrast resolution?",
+    "ar": "أي وسيلة تصوير توفر عمومًا دقة تباين أفضل للأنسجة الرخوة؟",
+    "options": [
+      "MRI",
+      "Conventional X-ray",
+      "None of them",
+      "ECG"
+    ],
+    "optionsAr": [
+      "الرنين المغناطيسي",
+      "الأشعة السينية التقليدية",
+      "لا واحدة منها",
+      "تخطيط القلب"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 190,
+    "type": "mcq",
+    "en": "What is the correct range for visible light mentioned in the exam materials?",
+    "ar": "ما المدى الصحيح للضوء المرئي المذكور في مواد الاختبار؟",
+    "options": [
+      "Approximately 400 to 700 nm",
+      "Approximately 100 to 1000 nm",
+      "Approximately 10 to 100 nm",
+      "Approximately 1000 to 2000 nm"
+    ],
+    "optionsAr": [
+      "تقريبًا من 400 إلى 700 نانومتر",
+      "تقريبًا من 100 إلى 1000 نانومتر",
+      "تقريبًا من 10 إلى 100 نانومتر",
+      "تقريبًا من 1000 إلى 2000 نانومتر"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 191,
+    "type": "mcq",
+    "en": "Which statement about light speed in glass is correct?",
+    "ar": "أي عبارة صحيحة عن سرعة الضوء في الزجاج؟",
+    "options": [
+      "It is less than the speed of light in vacuum",
+      "It is always 3 × 10^8 m/s",
+      "It is greater than the speed in vacuum",
+      "It is zero"
+    ],
+    "optionsAr": [
+      "أقل من سرعة الضوء في الفراغ",
+      "تساوي دائمًا 3 × 10^8 متر/ثانية",
+      "أكبر من سرعته في الفراغ",
+      "تساوي صفرًا"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 192,
+    "type": "mcq",
+    "en": "Which statement about UV radiation is correct?",
+    "ar": "أي عبارة صحيحة عن الأشعة فوق البنفسجية؟",
+    "options": [
+      "Some UV wavelengths have germicidal uses and can be used for disinfection",
+      "UV radiation is never used medically",
+      "UV radiation records ECG",
+      "UV radiation is the same as MRI radiofrequency"
+    ],
+    "optionsAr": [
+      "لبعض أطوالها الموجية استخدامات مبيدة للجراثيم ويمكن استخدامها للتطهير",
+      "لا تستخدم طبيًا مطلقًا",
+      "تسجل تخطيط القلب",
+      "هي نفسها ترددات الرنين المغناطيسي الراديوية"
+    ],
+    "answer": 0
+  },
+  {
+    "id": 193,
+    "type": "mcq",
+    "en": "Which statement about lasers is correct?",
+    "ar": "أي عبارة صحيحة عن الليزر؟",
+    "options": [
+      "Lasers can be used for precise cutting in surgery",
+      "Lasers are never used in surgery",
+      "Lasers measure blood pressure directly",
+      "Lasers replace all imaging methods"
+    ],
+    "optionsAr": [
+      "يمكن استخدام الليزر للقطع الدقيق في الجراحة",
+      "لا يستخدم الليزر في الجراحة مطلقًا",
+      "يقيس ضغط الدم مباشرة",
+      "يستبدل جميع وسائل التصوير"
+    ],
+    "answer": 0
   }
 ];
 
