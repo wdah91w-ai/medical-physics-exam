@@ -6,7 +6,7 @@
 <title>ExamSphere | امتحان مواد</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=20261228-green-1">
+<link rel="stylesheet" href="/style.css?v=20261228-bioshell-2">
 </head>
 <body>
 <div class="orb orb-a"></div><div class="orb orb-b"></div>
@@ -36,13 +36,19 @@
  </form>
 </section>
 <section id="exam" class="card exam-card hidden">
- <div class="examTop"><span id="progress"></span><span id="counter"></span></div><div class="bar"><i id="barFill"></i></div>
- <div class="exam-tools"><span class="exam-hint">سؤال واحد في كل صفحة — تنقّل بهدوء بين الأسئلة</span><button id="optionNumberToggle" class="secondary small" type="button" aria-pressed="true">إخفاء ترقيم الخيارات</button></div>
- <div id="questionArea"></div>
- <div class="actions"><button id="prev" class="secondary">السابق</button><button id="next">التالي</button><button id="submit" class="submit hidden">تسليم الاختبار</button></div><p id="examError" class="error"></p>
+ <div class="examTop"><div><div class="kicker">SUBJECT ASSESSMENT</div><h2 id="examTitle">الاختبار</h2><p id="modelCaption" class="muted"></p></div><div class="timer"><small>الوقت المنقضي</small><b id="timer">00:00</b></div></div>
+ <div class="progress"><span id="barFill"></span></div>
+ <div class="exam-grid"><aside class="navigator card"><div class="nav-head"><b>خريطة الأسئلة</b><span id="answered">0 / 0</span></div><div id="navGrid" class="nav-grid"></div><div class="nav-legend"><span><i class="legend-done"></i> مجاب</span><span><i class="legend-current"></i> الحالي</span></div></aside>
+ <article class="question card"><div class="question-meta"><span id="qCount">QUESTION 01</span><span id="topic"></span></div><h3 id="qEn" dir="ltr"></h3>
+ <div class="translation-controls"><button id="questionTranslationBtn" class="translation-toggle" type="button">إظهار ترجمة السؤال <span>⌄</span></button><button id="optionTranslationBtn" class="translation-toggle" type="button">إظهار ترجمة الخيارات <span>⌄</span></button></div>
+ <div id="qArWrap" class="arabic-translation hidden"><b>ترجمة السؤال</b><p id="qAr"></p></div>
+ <div class="option-tools"><span>اختر إجابة واحدة</span><button id="numberToggle" class="translation-toggle number-toggle" type="button" aria-pressed="false">إظهار ترقيم الخيارات <span>＋</span></button></div><div id="options" class="options"></div>
+ <div class="question-actions"><button id="prev" class="btn subtle" type="button">السابق</button><button id="next" class="btn primary" type="button">التالي ←</button></div></article></div>
+ <div class="finish-row"><span>يمكنك التنقل بين الأسئلة ومراجعة إجاباتك قبل التسليم.</span><button id="submit" class="btn finish" type="button">مراجعة وتسليم الاختبار</button></div>
+ <section id="submitReview" class="submit-review hidden"><h3>مراجعة قبل التسليم</h3><p id="reviewStatus"></p><div id="reviewGrid" class="review-grid"></div><div class="review-actions"><button id="cancelReview" class="btn subtle" type="button">العودة للاختبار</button><button id="confirmSubmit" class="btn finish" type="button">تأكيد وتسليم الاختبار</button></div></section><p id="examError" class="error"></p>
 </section>
 <section id="result" class="card result-card hidden">
- <div class="eyebrow">EXAM RESULT</div><h1>تم تسليم الاختبار</h1><div class="score" id="score"></div><p id="resultSummary" class="muted"></p><div id="studentReview"></div>
+ <div class="eyebrow">ASSESSMENT COMPLETED</div><h1>أحسنت! انتهى الاختبار</h1><p class="muted">هذه نتيجتك، ويمكنك مراجعة إجابتك لكل سؤال.</p><div class="score-ring"><b id="score"></b><small id="percent"></small></div><div class="result-stats"><div><b id="rightCount">0</b><small>إجابة صحيحة</small></div><div><b id="wrongCount">0</b><small>إجابة خاطئة</small></div><div><b id="modelResult">A</b><small>النموذج</small></div></div><h3 class="review-heading">مراجعة الإجابات</h3><div id="studentReview"></div>
  <button id="homeAgain" class="secondary">العودة إلى المواد</button>
 </section>
 <section id="adminLogin" class="card admin-card hidden">
@@ -57,5 +63,5 @@
 </section>
 </main>
 <footer>ExamSphere <span>·</span> Multi-Subject Assessment Platform <small class="creator-credit">صنعه وضاح · WDAH</small></footer>
-<script src="/app.js?v=20261228-green-1" defer></script>
+<script src="/app.js?v=20261228-bioshell-2" defer></script>
 </body></html>
