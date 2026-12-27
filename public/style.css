@@ -16,3 +16,25 @@
 @keyframes optionArrive{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 button:focus-visible,.option:focus-within{outline:2px solid var(--cyan);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Final unified interface motion pass */
+.panel:not(.hidden){animation:panelReveal .42s cubic-bezier(.2,.75,.25,1) both}
+.exam-tools{padding:12px 14px;border:1px solid #294861;border-radius:14px;background:linear-gradient(110deg,#10283d,#0c2033)}
+.exam-hint{line-height:1.6}
+.question-enter{transform-origin:50% 0}
+.question-enter .option{animation:optionCascade .46s cubic-bezier(.2,.75,.25,1) both}
+.question-enter .option:nth-of-type(1){animation-delay:90ms}
+.question-enter .option:nth-of-type(2){animation-delay:175ms}
+.question-enter .option:nth-of-type(3){animation-delay:260ms}
+.question-enter .option:nth-of-type(4){animation-delay:345ms}
+.option:has(input:checked){border-color:var(--cyan);box-shadow:0 0 0 2px #55d6e822,inset 0 0 24px #55d6e810}
+button{transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 20px #0003}
+button:active:not(:disabled){transform:translateY(1px) scale(.99)}
+.subject-card:not(:disabled):hover .subject-icon{transform:scale(1.12) rotate(-5deg)}
+.subject-icon{display:inline-block;transition:transform .25s ease}
+@keyframes panelReveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes optionCascade{from{opacity:0;transform:translateY(13px) translateX(8px);filter:blur(2px)}to{opacity:1;transform:translateY(0) translateX(0);filter:blur(0)}}
+@media(max-width:620px){.exam-tools{align-items:flex-start}.exam-hint{max-width:100%}.exam-tools button{width:100%}}
+@media(prefers-reduced-motion:reduce){.panel:not(.hidden),.question-enter,.question-enter .option{animation:none!important}}
