@@ -24,6 +24,9 @@ app.use(session({
 }));
 app.use("/api/admin/login", rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: true, legacyHeaders: false }));
 app.use(express.static(path.join(__dirname, "public")));
+// Independent Biology exam site: separate route, API namespace, session flag, and attempt tables.
+app.use("/api/biology-exam", require("./biology-standalone/router")(pool));
+app.use("/biology-exam", express.static(path.join(__dirname, "biology-standalone/public")));
 app.get("/biology/admin",(req,res)=>res.redirect(302,"/biology/?admin=1"));
 app.get(["/biology-new","/biology-new/"],(req,res)=>res.sendFile(path.join(__dirname,"public","biology","index.html")));
 
