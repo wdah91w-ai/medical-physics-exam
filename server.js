@@ -24,6 +24,7 @@ app.use(session({
 }));
 app.use("/api/admin/login", rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: true, legacyHeaders: false }));
 app.use(express.static(path.join(__dirname, "public")));
+app.get("/biology/admin",(req,res)=>res.redirect(302,"/biology/?admin=1"));
 
 const legacyQuestions = [
 { id:1,type:"mcq",en:"The application of concepts of physics in medicine is:",ar:"يُعرف تطبيق مفاهيم الفيزياء في مجال الطب بـ:",options:["Medical physics","Nuclear physics","Chemistry","None of these"],optionsAr:["الفيزياء الطبية","الفيزياء النووية","الكيمياء","لا شيء مما سبق"],answer:0},
@@ -2055,6 +2056,9 @@ const examModels = { A: questions.slice(0, 53), B: questions.slice(53) };
 const biologyQuestions = require('./biology-questions.js');
 biologyQuestions.forEach((q,i)=>{ q.id=i+1; });
 const biologyModels = { A: biologyQuestions.filter((q,i)=>i%2===0), B: biologyQuestions.filter((q,i)=>i%2===1) };
+if (!Array.isArray(biologyQuestions) || biologyQuestions.length < 60 || biologyQuestions.some(q=>!q.en||!q.ar||!Array.isArray(q.o)||!Array.isArray(q.a)||q.o.length!==q.a.length||!Number.isInteger(q.c))) {
+ throw new Error("Biology question bank validation failed");
+}
 
 async function init() {
  await pool.query(`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)`);
@@ -2072,13 +2076,23 @@ async function init() {
 const adminOnly = (req,res,next) => req.session && req.session.admin === true ? next() : res.status(401).json({error:"غير مصرح"});
 app.get("/api/biology/models",(req,res)=>res.json({A:biologyModels.A.length,B:biologyModels.B.length,total:biologyQuestions.length}));
 app.post("/api/biology/start",async(req,res)=>{
- const fullName=String(req.body?.fullName||"").trim().replace(/\\s+/g," ");
- const model=String(req.body?.model||"").toUpperCase();
- if(!fullName||fullName.length>120)return res.status(400).json({error:"اكتب اسم الطالب بشكل صحيح."});
- if(!biologyModels[model])return res.status(400).json({error:"اختر النموذج A أو B."});
- const selected=biologyModels[model],id=crypto.randomUUID(),client=await pool.connect();
- try{await client.query("BEGIN");const st=await client.query("INSERT INTO biology_students(full_name) VALUES($1) RETURNING id",[fullName]);await client.query("INSERT INTO biology_attempts(id,student_id,model,total) VALUES($1,$2,$3,$4)",[id,st.rows[0].id,model,selected.length]);await client.query("COMMIT");res.json({attemptId:id,model,questions:selected.map(({c,...q})=>q)});}
- catch(e){await client.query("ROLLBACK");console.error(e);res.status(500).json({error:"تعذر بدء الاختبار."});}finally{client.release();}
+ try {
+  const fullName=String(req.body?.fullName||"").trim().replace(/\s+/g," ");
+  const model=String(req.body?.model||"").toUpperCase();
+  if(!fullName||fullName.length>120)return res.status(400).json({error:"اكتب اسم الطالب بشكل صحيح."});
+  if(!biologyModels[model])return res.status(400).json({error:"اختر النموذج A أو B."});
+  const selected=biologyModels[model];
+  if(!selected.length||selected.some(q=>!Array.isArray(q.o)||!Array.isArray(q.a)||q.o.length!==q.a.length))return res.status(500).json({error:"تعذر تجهيز أسئلة هذا النموذج. يرجى المحاولة لاحقًا."});
+  const id=crypto.randomUUID(),client=await pool.connect();
+  try {
+   await client.query("BEGIN");
+   const st=await client.query("INSERT INTO biology_students(full_name) VALUES($1) RETURNING id",[fullName]);
+   await client.query("INSERT INTO biology_attempts(id,student_id,model,total) VALUES($1,$2,$3,$4)",[id,st.rows[0].id,model,selected.length]);
+   await client.query("COMMIT");
+  } catch(dbErr) { await client.query("ROLLBACK"); throw dbErr; }
+  finally { client.release(); }
+  res.json({attemptId:id,model,total:selected.length,questions:selected.map(q=>({id:q.id,topic:q.topic,en:q.en,ar:q.ar,o:q.o,a:q.a}))});
+ } catch(e) { console.error("Biology start failed:",e); res.status(500).json({error:"لم نتمكن من فتح الاختبار الآن. تحقق من اتصال الإنترنت ثم حاول مرة أخرى."}); }
 });
 app.post("/api/biology/submit",async(req,res)=>{
  const {attemptId,answers}=req.body||{};
