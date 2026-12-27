@@ -2,26 +2,29 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#081426">
-<title>امتحان مواد | المنصة التعليمية</title>
-<link rel="stylesheet" href="/style.css?v=20261228-main-2">
+<meta name="theme-color" content="#0b1714">
+<title>ExamSphere | امتحان مواد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css?v=20261228-green-1">
 </head>
 <body>
-<header><div class="brand">EXAM<span>HUB</span></div><div class="header-side">امتحان مواد</div></header>
-<main>
-<section id="home" class="panel">
- <div class="eyebrow">LEARNING • ASSESSMENT • PROGRESS</div>
- <h1>امتحان مواد</h1>
- <p class="muted">منصة واحدة تجمع اختبارات المواد الدراسية. اختر القسم ثم ابدأ نموذجك؛ لكل مادة أسئلتها ومحاولاتها ونتائجها المستقلة.</p>
- <div class="subject-grid">
+<div class="orb orb-a"></div><div class="orb orb-b"></div>
+<header class="top"><a class="brand" href="/"><span class="brand-icon">E</span><span><b>Exam<span>Sphere</span></b><small>منصة امتحان المواد</small></span></a><button id="adminOpen" class="admin-link" type="button">دخول الإدارة <span>↗</span></button></header>
+<main class="wrap">
+<section id="home" class="hero card">
+ <div class="hero-copy"><div class="kicker"><i></i> LEARNING · KNOWLEDGE ASSESSMENT</div>
+ <h1>اختبر معرفتك<br><em>بكل مادة</em></h1>
+ <p>منصة تفاعلية متعددة المواد، تجمع الاختبارات الثنائية اللغة ومراجعة الإجابات ونتائج كل مادة بصورة مستقلة.</p>
+ <div class="chips"><span>مواد متعددة</span><span>نموذجان لكل مادة</span><span>ترجمة ومراجعة</span></div></div><div class="hero-art" aria-hidden="true"><div class="ring ring-one"></div><div class="ring ring-two"></div><div class="dna">✳</div><div class="art-label">EXAM<br><b>SPHERE</b></div><div class="subject-title">اختر مادة الاختبار</div>
+ </div><div class="subject-grid">
   <button class="subject-card" data-subject="physics"><span class="subject-icon">⚛</span><b>قسم الفيزياء الطبية</b><small>Medical Physics</small></button>
   <button class="subject-card" data-subject="biology"><span class="subject-icon">🧬</span><b>قسم الأحياء</b><small>Biology</small></button>
   <button class="subject-card future" type="button" disabled><span class="subject-icon">🧪</span><b>قسم الكيمياء</b><small>قريبًا — جاهز للإضافة</small></button>
   <button class="subject-card future" type="button" disabled><span class="subject-icon">＋</span><b>أقسام أخرى</b><small>تُضاف لاحقًا</small></button>
  </div>
- <button id="adminOpen" class="secondary admin-open">دخول لوحة الإدارة</button>
-</section>
-<section id="setup" class="panel hidden">
+ </section>
+<section id="setup" class="card setup-card hidden">
  <button id="backHome" class="text-button">→ العودة للمواد</button>
  <div class="eyebrow" id="subjectEyebrow">SUBJECT EXAM</div><h1 id="setupTitle">بدء الاختبار</h1>
  <p class="muted">أدخل اسمك واختر نموذج الاختبار.</p>
@@ -32,27 +35,27 @@
   <button id="startButton" type="submit">ابدأ الاختبار</button><p id="startError" class="error"></p>
  </form>
 </section>
-<section id="exam" class="panel hidden">
+<section id="exam" class="card exam-card hidden">
  <div class="examTop"><span id="progress"></span><span id="counter"></span></div><div class="bar"><i id="barFill"></i></div>
  <div class="exam-tools"><span class="exam-hint">سؤال واحد في كل صفحة — تنقّل بهدوء بين الأسئلة</span><button id="optionNumberToggle" class="secondary small" type="button" aria-pressed="true">إخفاء ترقيم الخيارات</button></div>
  <div id="questionArea"></div>
  <div class="actions"><button id="prev" class="secondary">السابق</button><button id="next">التالي</button><button id="submit" class="submit hidden">تسليم الاختبار</button></div><p id="examError" class="error"></p>
 </section>
-<section id="result" class="panel hidden">
+<section id="result" class="card result-card hidden">
  <div class="eyebrow">EXAM RESULT</div><h1>تم تسليم الاختبار</h1><div class="score" id="score"></div><p id="resultSummary" class="muted"></p><div id="studentReview"></div>
  <button id="homeAgain" class="secondary">العودة إلى المواد</button>
 </section>
-<section id="adminLogin" class="panel hidden">
+<section id="adminLogin" class="card admin-card hidden">
  <button id="adminBack" class="text-button">→ العودة</button><h1>لوحة الإدارة</h1><p class="muted">هذه الصفحة مخصصة لمسؤول المنصة.</p>
  <form id="loginForm"><label>كلمة مرور الإدارة<input id="adminPassword" type="password" autocomplete="current-password" required></label><button>دخول</button><p id="loginError" class="error"></p></form>
 </section>
-<section id="admin" class="panel hidden">
+<section id="admin" class="card admin-card hidden">
  <div class="examTop"><div><div class="eyebrow">PRIVATE DASHBOARD</div><h1>لوحة الإدارة</h1></div><button id="logout" class="secondary small">تسجيل الخروج</button></div>
  <div class="admin-tabs"><button class="tab active" data-admin-subject="physics">الفيزياء</button><button class="tab" data-admin-subject="biology">الأحياء</button></div>
  <div id="adminStats" class="stats"></div><div class="tableWrap"><table><thead><tr><th>الطالب</th><th>النموذج</th><th>الدرجة</th><th>الحالة</th><th>وقت البداية</th><th>وقت التسليم</th><th>التفاصيل</th></tr></thead><tbody id="adminRows"></tbody></table></div>
  <div id="answersDetails" class="translation hidden"></div><a id="exportLink" class="download" href="/api/admin/export.csv">تصدير النتائج CSV</a>
 </section>
 </main>
-<footer>امتحان مواد · منصة تعليمية متعددة المواد</footer>
-<script src="/app.js?v=20261228-main-2" defer></script>
+<footer>ExamSphere <span>·</span> Multi-Subject Assessment Platform <small class="creator-credit">صنعه وضاح · WDAH</small></footer>
+<script src="/app.js?v=20261228-green-1" defer></script>
 </body></html>
