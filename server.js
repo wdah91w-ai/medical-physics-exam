@@ -2052,6 +2052,8 @@ const questions = [
  ];
 
 const examModels = { A: questions.slice(0, 53), B: questions.slice(53) };
+const biologyQuestions = require('./biology-questions.js');
+const biologyModels = { A: biologyQuestions.slice(0,24), B: biologyQuestions.slice(24) };
 
 async function init() {
  await pool.query(`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)`);
@@ -2060,10 +2062,37 @@ async function init() {
  await pool.query(`ALTER TABLE students ALTER COLUMN university_number DROP NOT NULL`);
  await pool.query(`CREATE TABLE IF NOT EXISTS attempts(id UUID PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES students(id), started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), submitted_at TIMESTAMPTZ, score INTEGER, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'in_progress')`);
  await pool.query(`ALTER TABLE attempts ADD COLUMN IF NOT EXISTS model TEXT`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS biology_students(id BIGSERIAL PRIMARY KEY, full_name TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS biology_attempts(id UUID PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES biology_students(id), model TEXT NOT NULL, started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), submitted_at TIMESTAMPTZ, score INTEGER, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'in_progress')`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS biology_answers(id BIGSERIAL PRIMARY KEY, attempt_id UUID NOT NULL REFERENCES biology_attempts(id) ON DELETE CASCADE, question_id INTEGER NOT NULL, answer INTEGER, is_correct BOOLEAN NOT NULL, UNIQUE(attempt_id,question_id))`);
  await pool.query(`CREATE TABLE IF NOT EXISTS attempt_answers(id BIGSERIAL PRIMARY KEY, attempt_id UUID NOT NULL REFERENCES attempts(id) ON DELETE CASCADE, question_id INTEGER NOT NULL, answer JSONB NOT NULL, is_correct BOOLEAN NOT NULL, UNIQUE(attempt_id,question_id))`);
  await pool.query(`CREATE INDEX IF NOT EXISTS attempts_student_idx ON attempts(student_id)`);
 }
 const adminOnly = (req,res,next) => req.session && req.session.admin === true ? next() : res.status(401).json({error:"غير مصرح"});
+app.get("/api/biology/models",(req,res)=>res.json({A:biologyModels.A.length,B:biologyModels.B.length,total:biologyQuestions.length}));
+app.post("/api/biology/start",async(req,res)=>{
+ const fullName=String(req.body?.fullName||"").trim().replace(/\\s+/g," ");
+ const model=String(req.body?.model||"").toUpperCase();
+ if(!fullName||fullName.length>120)return res.status(400).json({error:"اكتب اسم الطالب بشكل صحيح."});
+ if(!biologyModels[model])return res.status(400).json({error:"اختر النموذج A أو B."});
+ const selected=biologyModels[model],id=crypto.randomUUID(),client=await pool.connect();
+ try{await client.query("BEGIN");const st=await client.query("INSERT INTO biology_students(full_name) VALUES($1) RETURNING id",[fullName]);await client.query("INSERT INTO biology_attempts(id,student_id,model,total) VALUES($1,$2,$3,$4)",[id,st.rows[0].id,model,selected.length]);await client.query("COMMIT");res.json({attemptId:id,model,questions:selected.map(({c,...q})=>q)});}
+ catch(e){await client.query("ROLLBACK");console.error(e);res.status(500).json({error:"تعذر بدء الاختبار."});}finally{client.release();}
+});
+app.post("/api/biology/submit",async(req,res)=>{
+ const {attemptId,answers}=req.body||{};
+ if(!/^[0-9a-f-]{36}$/i.test(String(attemptId))||!Array.isArray(answers))return res.status(400).json({error:"بيانات التسليم غير صحيحة."});
+ const client=await pool.connect();
+ try{await client.query("BEGIN");const at=await client.query("SELECT model,status FROM biology_attempts WHERE id=$1 FOR UPDATE",[attemptId]);if(!at.rowCount||at.rows[0].status!=="in_progress"){await client.query("ROLLBACK");return res.status(409).json({error:"المحاولة غير متاحة أو تم تسليمها."});}
+ const qs=biologyModels[at.rows[0].model];let score=0;for(const q of qs){const v=answers.find(x=>Number(x.questionId)===q.id)?.answer;const selected=Number.isInteger(v)?v:null;const ok=selected===q.c;if(ok)score++;await client.query("INSERT INTO biology_answers(attempt_id,question_id,answer,is_correct) VALUES($1,$2,$3,$4)",[attemptId,q.id,selected,ok]);}
+ await client.query("UPDATE biology_attempts SET submitted_at=NOW(),score=$2,status='completed' WHERE id=$1",[attemptId,score]);await client.query("COMMIT");
+ const review=qs.map(q=>{const v=answers.find(x=>Number(x.questionId)===q.id)?.answer;return {id:q.id,topic:q.topic,en:q.en,ar:q.ar,options:q.o,optionsAr:q.a,selected:Number.isInteger(v)?v:null,correct:q.c,isCorrect:v===q.c};});
+ res.json({score,total:qs.length,percentage:Math.round(score/qs.length*100),review});
+ }catch(e){await client.query("ROLLBACK");console.error(e);res.status(500).json({error:"حدث خطأ أثناء حفظ الإجابات."});}finally{client.release();}
+});
+app.get("/api/biology/admin/summary",adminOnly,async(req,res)=>{const [a,s]=await Promise.all([pool.query("SELECT COUNT(*)::int total,COUNT(*) FILTER(WHERE status='completed')::int completed,COUNT(*) FILTER(WHERE status='in_progress')::int active,ROUND(AVG(score)::numeric,1) avg FROM biology_attempts"),pool.query("SELECT COUNT(*)::int total FROM biology_students")]);res.json({attempts:a.rows[0],students:s.rows[0].total});});
+app.get("/api/biology/admin/attempts",adminOnly,async(req,res)=>{const r=await pool.query("SELECT ba.id,bs.full_name,ba.model,ba.started_at,ba.submitted_at,ba.score,ba.total,ba.status FROM biology_attempts ba JOIN biology_students bs ON bs.id=ba.student_id ORDER BY ba.started_at DESC LIMIT 500");res.json(r.rows);});
+app.get("/api/biology/admin/export.csv",adminOnly,async(req,res)=>{const r=await pool.query("SELECT bs.full_name,ba.model,ba.started_at,ba.submitted_at,ba.score,ba.total,ba.status FROM biology_attempts ba JOIN biology_students bs ON bs.id=ba.student_id ORDER BY ba.started_at DESC");const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';res.setHeader("Content-Type","text/csv; charset=utf-8");res.setHeader("Content-Disposition",'attachment; filename="biology-results.csv"');res.send("\\uFEFF"+["الاسم,النموذج,بداية المحاولة,وقت التسليم,الدرجة,المجموع,الحالة",...r.rows.map(x=>[x.full_name,x.model,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\\n"));});
 app.get("/healthz", async (req,res) => { try { await pool.query("SELECT 1"); res.json({ok:true}); } catch(e) { res.status(503).json({ok:false}); }});
 app.post("/api/visit", async (req,res) => { const ip = String(req.ip || "").slice(0,100); const hash = crypto.createHash("sha256").update(ip + process.env.SESSION_SECRET).digest("hex"); await pool.query("INSERT INTO exam_visits(ip_hash) VALUES($1)",[hash]); res.json({ok:true}); });
 app.get("/api/questions", (req,res) => res.json({A:examModels.A.length,B:examModels.B.length}));
