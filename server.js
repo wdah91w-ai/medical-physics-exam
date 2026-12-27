@@ -2054,7 +2054,7 @@ const questions = [
 const examModels = { A: questions.slice(0, 53), B: questions.slice(53) };
 const biologyQuestions = require('./biology-questions.js');
 biologyQuestions.forEach((q,i)=>{ q.id=i+1; });
-const biologyModels = { A: biologyQuestions.slice(0,24), B: biologyQuestions.slice(24) };
+const biologyModels = { A: biologyQuestions.filter((q,i)=>i%2===0), B: biologyQuestions.filter((q,i)=>i%2===1) };
 
 async function init() {
  await pool.query(`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)`);
