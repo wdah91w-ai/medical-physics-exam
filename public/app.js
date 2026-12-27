@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const screens=["home","setup","exam","result","adminLogin","admin"];
-let subject="physics",modelCounts={},questions=[],answers={},attemptId=null,index=0,activeAdmin="physics";
+let subject="physics",modelCounts={},questions=[],answers={},attemptId=null,index=0,activeAdmin="physics",optionNumbersVisible=true;
 const labels={physics:{name:"الفيزياء الطبية",en:"MEDICAL PHYSICS"},biology:{name:"الأحياء",en:"BIOLOGY"}};
 function show(id){screens.forEach(x=>$(x).classList.toggle("hidden",x!==id));}
 function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
@@ -10,7 +10,27 @@ document.querySelectorAll("[data-subject]").forEach(b=>b.addEventListener("click
 $("backHome").onclick=()=>show("home");$("homeAgain").onclick=()=>show("home");$("adminOpen").onclick=()=>show("adminLogin");$("adminBack").onclick=()=>show("home");
 $("startForm").addEventListener("submit",async e=>{e.preventDefault();$("startError").textContent="";$("startButton").disabled=true;try{const payload={fullName:$("fullName").value.trim(),model:$("modelSelect").value};const d=subject==="physics"?await jsonFetch("/api/start",{method:"POST",body:JSON.stringify(payload)}):await jsonFetch("/api/biology/start",{method:"POST",body:JSON.stringify(payload)});attemptId=d.attemptId;subjectModel=d.model;questions=d.questions.map(q=>subject==="physics"?({...q,opts:q.options||[],optsAr:q.optionsAr||[],correctType:"index"}):({...q,opts:q.o||[],optsAr:q.a||[],correctType:"index"}));answers={};index=0;show("exam");renderQuestion();}catch(err){$("startError").textContent=err.message;}finally{$("startButton").disabled=false;}});
 let subjectModel="A";
-function renderQuestion(){const q=questions[index];if(!q)return;$("progress").textContent=labels[subject].name+" · نموذج "+subjectModel+" · السؤال "+(index+1)+" من "+questions.length;$("counter").textContent=Object.keys(answers).length+" إجابة";$("barFill").style.width=((index+1)/questions.length*100)+"%";let html='<div class="qnum">'+escapeHtml(q.topic||"MULTIPLE CHOICE")+'</div><div class="question" dir="ltr">'+escapeHtml(q.en)+'</div><button class="secondary small" id="translate">إظهار الترجمة العربية</button><div id="translation" class="translation hidden">'+escapeHtml(q.ar)+'</div>';q.opts.forEach((o,i)=>{html+='<label class="option '+(answers[q.id]===i?"selected":"")+'"><input type="radio" name="answer" value="'+i+'" '+(answers[q.id]===i?"checked":"")+'><span><b>'+(i+1)+'.</b> '+escapeHtml(o)+(q.optsAr[i]?' <small class="option-ar">'+escapeHtml(q.optsAr[i])+'</small>':'')+'</span></label>';});$("questionArea").innerHTML=html;$("translate").onclick=()=>$("translation").classList.toggle("hidden");document.querySelectorAll('input[name="answer"]').forEach(el=>el.onchange=()=>{answers[q.id]=Number(el.value);renderQuestion();});$("prev").disabled=index===0;$("next").classList.toggle("hidden",index===questions.length-1);$("submit").classList.toggle("hidden",index!==questions.length-1);}
+function renderQuestion(){
+ const q=questions[index];if(!q)return;
+ $("progress").textContent=labels[subject].name+" · نموذج "+subjectModel+" · السؤال "+(index+1)+" من "+questions.length;
+ $("counter").textContent=Object.keys(answers).length+" إجابة";
+ $("barFill").style.width=((index+1)/questions.length*100)+"%";
+ $("optionNumberToggle").textContent=optionNumbersVisible?"إخفاء ترقيم الخيارات":"إظهار ترقيم الخيارات";
+ $("optionNumberToggle").setAttribute("aria-pressed",String(optionNumbersVisible));
+ let html='<div class="question-enter"><div class="qnum">'+escapeHtml(q.topic||"MULTIPLE CHOICE")+'</div><div class="question" dir="ltr">'+escapeHtml(q.en)+'</div><button class="secondary small" id="translate">إظهار الترجمة العربية</button><div id="translation" class="translation hidden">'+escapeHtml(q.ar)+'</div>';
+ q.opts.forEach((o,i)=>{
+  const choiceMark=optionNumbersVisible?(i+1)+".":String.fromCharCode(65+i)+".";
+  html+='<label class="option '+(answers[q.id]===i?"selected":"")+'"><input type="radio" name="answer" value="'+i+'" '+(answers[q.id]===i?"checked":"")+'><span><b>'+choiceMark+'</b> '+escapeHtml(o)+(q.optsAr[i]?' <small class="option-ar">'+escapeHtml(q.optsAr[i])+'</small>':'')+'</span></label>';
+ });
+ html+='</div>';
+ $("questionArea").innerHTML=html;
+ $("translate").onclick=()=> $("translation").classList.toggle("hidden");
+ document.querySelectorAll('input[name="answer"]').forEach(el=>el.onchange=()=>{answers[q.id]=Number(el.value);renderQuestion();});
+ $("prev").disabled=index===0;
+ $("next").classList.toggle("hidden",index===questions.length-1);
+ $("submit").classList.toggle("hidden",index!==questions.length-1);
+}
+$("optionNumberToggle").onclick=()=>{optionNumbersVisible=!optionNumbersVisible;renderQuestion();};
 $("prev").onclick=()=>{index=Math.max(0,index-1);renderQuestion();};$("next").onclick=()=>{index=Math.min(questions.length-1,index+1);renderQuestion();};
 $("submit").onclick=async()=>{if(!confirm("هل تريد تسليم الاختبار؟ لا يمكن تعديل الإجابات بعد التسليم."))return;$("submit").disabled=true;$("examError").textContent="";const payload={attemptId,answers:questions.map(q=>({questionId:q.id,answer:Number.isInteger(answers[q.id])?answers[q.id]:null}))};try{const d=subject==="physics"?await jsonFetch("/api/submit",{method:"POST",body:JSON.stringify(payload)}):await jsonFetch("/api/biology/submit",{method:"POST",body:JSON.stringify(payload)});show("result");$("score").textContent=d.score+" / "+d.total+" ("+d.percentage+"%)";$("resultSummary").textContent="راجع إجاباتك وتعرّف على الإجابات الصحيحة والخاطئة.";renderReview(d.review||[]);}catch(e){$("examError").textContent=e.message;}finally{$("submit").disabled=false;}};
 function renderReview(items){$("studentReview").innerHTML='<h2>مراجعة إجاباتك</h2>'+items.map((q,i)=>{const selected=q.selectedIndex??q.selected??null,correct=q.correctIndex??q.correct;const opts=q.options||[];const optsAr=q.optionsAr||[];const chosen=Number.isInteger(selected)?escapeHtml(opts[selected])+(optsAr[selected]?" — "+escapeHtml(optsAr[selected]):""):"لم تجب عن السؤال";const right=escapeHtml(opts[correct])+(optsAr[correct]?" — "+escapeHtml(optsAr[correct]):"");const ok=q.isCorrect===true;return '<article class="reviewItem '+(ok?"isCorrect":"isWrong")+'"><div class="reviewHead"><b>السؤال '+(i+1)+'</b><strong>'+(q.unanswered||selected===null?"لم تجب":ok?"✓ صحيح":"✕ خطأ")+'</strong></div><div class="reviewQuestion" dir="ltr">'+escapeHtml(q.en)+'</div><div class="reviewArabic">'+escapeHtml(q.ar)+'</div><p>إجابتك: <b>'+chosen+'</b></p><p>الإجابة الصحيحة: <b>'+right+'</b></p></article>';}).join("");}
