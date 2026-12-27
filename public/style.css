@@ -109,3 +109,10 @@ footer{text-align:center;color:#718575;padding:25px;font:12px Manrope,Cairo,sans
 @keyframes question-arrive{from{opacity:.3;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes card-arrive{from{opacity:.65;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:760px){.wrap{padding:0 13px;margin-top:10px}.top{padding:17px}.hero{padding:28px 22px;grid-template-columns:1fr;gap:12px}.hero-copy,.hero-art{grid-column:1;grid-row:auto}.hero-art{min-height:180px;grid-row:2}.ring-one{width:170px;height:170px}.ring-two{width:140px;height:210px}.dna{font-size:120px}.subject-grid{grid-template-columns:1fr;padding-top:20px}.subject-card{min-height:90px}.setup-card,.exam-card,.result-card,.admin-card{padding:24px 17px}.stats{grid-template-columns:repeat(2,1fr)}.actions{flex-wrap:wrap}.actions button{min-width:30%}.question{font-size:18px}.examTop{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Final component alignment */
+.subject-card{display:grid!important;grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:13px;row-gap:2px;background:#0c1a14!important;color:var(--text)!important;text-align:right}
+.subject-card .subject-icon{grid-column:1;grid-row:1/3}
+.subject-card b{grid-column:2;grid-row:1;align-self:end}
+.subject-card small{grid-column:2;grid-row:2;align-self:start}
+.subject-card.future{background:#0c1a14!important}
