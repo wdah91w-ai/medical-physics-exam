@@ -25,6 +25,7 @@ app.use(session({
 app.use("/api/admin/login", rateLimit({ windowMs: 15 * 60 * 1000, limit: 8, standardHeaders: true, legacyHeaders: false }));
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/biology/admin",(req,res)=>res.redirect(302,"/biology/?admin=1"));
+app.get(["/biology-new","/biology-new/"],(req,res)=>res.sendFile(path.join(__dirname,"public","biology","index.html")));
 
 const legacyQuestions = [
 { id:1,type:"mcq",en:"The application of concepts of physics in medicine is:",ar:"يُعرف تطبيق مفاهيم الفيزياء في مجال الطب بـ:",options:["Medical physics","Nuclear physics","Chemistry","None of these"],optionsAr:["الفيزياء الطبية","الفيزياء النووية","الكيمياء","لا شيء مما سبق"],answer:0},
