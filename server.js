@@ -2059,8 +2059,11 @@ const questions = [
 const examModels = { A: questions.slice(0, 53), B: questions.slice(53) };
 const biologyQuestions = require('./biology-questions.js');
 biologyQuestions.forEach((q,i)=>{ q.id=i+1; });
-const biologyModels = { A: biologyQuestions.filter((q,i)=>i%2===0), B: biologyQuestions.filter((q,i)=>i%2===1) };
-if (!Array.isArray(biologyQuestions) || biologyQuestions.length < 60 || biologyQuestions.some(q=>!q.en||!q.ar||!Array.isArray(q.o)||!Array.isArray(q.a)||q.o.length!==q.a.length||!Number.isInteger(q.c))) {
+const biologyModelC = require('./biology-model-c.js');
+biologyModelC[1].o[0] = "Smooth muscle is striated and voluntary; cardiac muscle is unstriated and involuntary.";
+biologyModelC.forEach((q,i)=>{ q.id=1001+i; });
+const biologyModels = { A: biologyQuestions.filter((q,i)=>i%2===0), B: biologyQuestions.filter((q,i)=>i%2===1), C: biologyModelC };
+if (!Array.isArray(biologyQuestions) || biologyQuestions.length < 60 || biologyQuestions.some(q=>!q.en||!q.ar||!Array.isArray(q.o)||!Array.isArray(q.a)||q.o.length!==q.a.length||!Number.isInteger(q.c)) || !Array.isArray(biologyModelC) || biologyModelC.length!==60 || biologyModelC.some(q=>!q.en||!q.ar||!Array.isArray(q.o)||!Array.isArray(q.a)||q.o.length!==q.a.length||!Number.isInteger(q.c)||q.c<0||q.c>=q.o.length)) {
  throw new Error("Biology question bank validation failed");
 }
 
@@ -2078,13 +2081,13 @@ async function init() {
  await pool.query(`CREATE INDEX IF NOT EXISTS attempts_student_idx ON attempts(student_id)`);
 }
 const adminOnly = (req,res,next) => req.session && req.session.admin === true ? next() : res.status(401).json({error:"غير مصرح"});
-app.get("/api/biology/models",(req,res)=>res.json({A:biologyModels.A.length,B:biologyModels.B.length,total:biologyQuestions.length}));
+app.get("/api/biology/models",(req,res)=>res.json({A:biologyModels.A.length,B:biologyModels.B.length,C:biologyModels.C.length,total:biologyQuestions.length+biologyModels.C.length}));
 app.post("/api/biology/start",async(req,res)=>{
  try {
   const fullName=String(req.body?.fullName||"").trim().replace(/\s+/g," ");
   const model=String(req.body?.model||"").toUpperCase();
   if(!fullName||fullName.length>120)return res.status(400).json({error:"اكتب اسم الطالب بشكل صحيح."});
-  if(!biologyModels[model])return res.status(400).json({error:"اختر النموذج A أو B."});
+  if(!biologyModels[model])return res.status(400).json({error:"اختر النموذج A أو B أو C."});
   const selected=biologyModels[model];
   if(!selected.length||selected.some(q=>!Array.isArray(q.o)||!Array.isArray(q.a)||q.o.length!==q.a.length))return res.status(500).json({error:"تعذر تجهيز أسئلة هذا النموذج. يرجى المحاولة لاحقًا."});
   const id=crypto.randomUUID(),client=await pool.connect();
