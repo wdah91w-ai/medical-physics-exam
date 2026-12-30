@@ -2199,6 +2199,33 @@ app.post("/api/start", async (req,res) => {
   res.json({attemptId,model,questions:selectedQuestions.map(({answer,...q})=>q)});
  } catch(e) { await client.query("ROLLBACK"); console.error(e); res.status(500).json({error:"تعذر بدء الاختبار."}); } finally { client.release(); }
 });
+app.post("/api/check-answer", async (req,res) => {
+ const {subject,attemptId,questionId,answer}=req.body||{};
+ if(!/^[0-9a-f-]{36}$/i.test(String(attemptId))||!Number.isInteger(Number(questionId))||!Number.isInteger(answer)||answer<0)
+  return res.status(400).json({error:"بيانات الإجابة غير صحيحة."});
+ try {
+  let model, status;
+  if(subject==="biology") {
+   const r=await pool.query("SELECT model,status FROM biology_attempts WHERE id=$1",[attemptId]);
+   if(!r.rowCount)return res.status(404).json({error:"المحاولة غير موجودة."});
+   model=r.rows[0].model;status=r.rows[0].status;
+   const q=(biologyModels[model]||[]).find(x=>x.id===Number(questionId));
+   if(!q)return res.status(404).json({error:"السؤال غير موجود."});
+   if(status!=="in_progress")return res.status(409).json({error:"تم تسليم هذا الاختبار."});
+   if(answer>=q.o.length)return res.status(400).json({error:"الخيار غير صالح."});
+   return res.json({isCorrect:answer===q.c,correctIndex:q.c});
+  }
+  if(subject!=="physics")return res.status(400).json({error:"المادة غير صحيحة."});
+  const r=await pool.query("SELECT model,status FROM attempts WHERE id=$1",[attemptId]);
+  if(!r.rowCount)return res.status(404).json({error:"المحاولة غير موجودة."});
+  model=r.rows[0].model;status=r.rows[0].status;
+  const q=(examModels[model]||[]).find(x=>x.id===Number(questionId));
+  if(!q)return res.status(404).json({error:"السؤال غير موجود."});
+  if(status!=="in_progress")return res.status(409).json({error:"تم تسليم هذا الاختبار."});
+  if(!Array.isArray(q.options)||answer>=q.options.length)return res.status(400).json({error:"الخيار غير صالح."});
+  return res.json({isCorrect:answer===q.answer,correctIndex:q.answer});
+ } catch(e) { console.error("Answer check failed:",e);res.status(500).json({error:"تعذر التحقق من الإجابة الآن."}); }
+});
 app.post("/api/submit", async (req,res) => {
  const {attemptId,answers} = req.body || {};
  if (!/^[0-9a-f-]{36}$/i.test(String(attemptId)) || !Array.isArray(answers)) return res.status(400).json({error:"بيانات التسليم غير صحيحة."});
