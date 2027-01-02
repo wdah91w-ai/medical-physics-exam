@@ -6,6 +6,7 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const crypto = require("crypto");
 const path = require("path");
+const englishModels = require("./english-questions.js");
 
 const required = ["DATABASE_URL", "ADMIN_PASSWORD", "SESSION_SECRET"];
 for (const key of required) if (!process.env[key]) { console.error("Missing required environment variable:", key); process.exit(1); }
@@ -497,8 +498,7 @@ const questions = [
     "answer": 3
   },
   {
-    "id": 124,
-    "type": "mcq",
+    "id": 124,    "type": "mcq",
     "en": "Which factors may affect an EEG reading?",
     "ar": "أي من العوامل التالية قد تؤثر في قراءة تخطيط كهربية الدماغ؟",
     "options": [
@@ -997,8 +997,7 @@ const questions = [
     "ar": "أي مكوّن يكتشف الأشعة السينية في جهاز التصوير المقطعي الحديث بدلًا من الفيلم التقليدي؟",
     "options": [
       "Digital detector array",
-      "ECG electrodes",
-      "MRI receiver coil only",
+      "ECG electrodes",      "MRI receiver coil only",
       "Thermometer"
     ],
     "optionsAr": [
@@ -1497,8 +1496,7 @@ const questions = [
     ],
     "optionsAr": [
       "السرعة المعتادة 25 ملم/ثانية",
-      "السرعة المعتادة 30 ملم/ثانية",
-      "السرعة المعتادة 50 سم/ثانية",
+      "السرعة المعتادة 30 ملم/ثانية",      "السرعة المعتادة 50 سم/ثانية",
       "السرعة لا علاقة لها بالزمن"
     ],
     "answer": 0
@@ -1997,8 +1995,7 @@ const questions = [
     ],
     "answer": 0
   },
-  {
-    "id": 203,
+  {    "id": 203,
     "type": "mcq",
     "en": "Which statement about continuous X-ray radiation is most accurate?",
     "ar": "أي عبارة عن إشعاع الأشعة السينية المستمر هي الأدق؟",
@@ -2130,6 +2127,9 @@ if (!Array.isArray(biologyQuestions) || biologyQuestions.length < 60 || biologyQ
 }
 
 async function init() {
+ await pool.query(`CREATE TABLE IF NOT EXISTS english_students(id BIGSERIAL PRIMARY KEY, full_name TEXT NOT NULL, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS english_attempts(id UUID PRIMARY KEY, student_id BIGINT NOT NULL REFERENCES english_students(id), model TEXT NOT NULL, started_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), submitted_at TIMESTAMPTZ, score INTEGER, total INTEGER NOT NULL, status TEXT NOT NULL DEFAULT 'in_progress')`);
+ await pool.query(`CREATE TABLE IF NOT EXISTS english_answers(id BIGSERIAL PRIMARY KEY, attempt_id UUID NOT NULL REFERENCES english_attempts(id) ON DELETE CASCADE, question_id INTEGER NOT NULL, answer INTEGER, is_correct BOOLEAN NOT NULL, UNIQUE(attempt_id,question_id))`);
  await pool.query(`CREATE TABLE IF NOT EXISTS exam_visits(id BIGSERIAL PRIMARY KEY, visited_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), ip_hash TEXT)`);
  await pool.query(`CREATE TABLE IF NOT EXISTS students(id BIGSERIAL PRIMARY KEY, full_name TEXT, university_number TEXT UNIQUE, created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
  await pool.query(`ALTER TABLE students ALTER COLUMN full_name DROP NOT NULL`);
@@ -2143,6 +2143,35 @@ async function init() {
  await pool.query(`CREATE INDEX IF NOT EXISTS attempts_student_idx ON attempts(student_id)`);
 }
 const adminOnly = (req,res,next) => req.session && req.session.admin === true ? next() : res.status(401).json({error:"غير مصرح"});
+
+app.get("/api/english/models",(req,res)=>res.json({A:englishModels.A.length,B:englishModels.B.length}));
+app.post("/api/english/start",async(req,res)=>{
+ try{
+  const fullName=String(req.body?.fullName||"").trim().replace(/\s+/g," "),model=String(req.body?.model||"").toUpperCase();
+  if(!fullName||fullName.length>120)return res.status(400).json({error:"اكتب اسم الطالب بشكل صحيح."});
+  if(!englishModels[model])return res.status(400).json({error:"اختر النموذج A أو B."});
+  const qs=englishModels[model],id=crypto.randomUUID(),client=await pool.connect();
+  try{await client.query("BEGIN");const st=await client.query("INSERT INTO english_students(full_name) VALUES($1) RETURNING id",[fullName]);await client.query("INSERT INTO english_attempts(id,student_id,model,total) VALUES($1,$2,$3,$4)",[id,st.rows[0].id,model,qs.length]);await client.query("COMMIT");}
+  catch(e){await client.query("ROLLBACK");throw e;}finally{client.release();}
+  res.json({attemptId:id,model,questions:qs.map(({answer,...q})=>q)});
+ }catch(e){console.error("English start failed:",e);res.status(500).json({error:"تعذر بدء اختبار الإنجليزي."});}
+});
+app.post("/api/english/submit",async(req,res)=>{
+ const {attemptId,answers}=req.body||{};
+ if(!/^[0-9a-f-]{36}$/i.test(String(attemptId))||!Array.isArray(answers))return res.status(400).json({error:"بيانات التسليم غير صحيحة."});
+ const client=await pool.connect();
+ try{await client.query("BEGIN");const at=await client.query("SELECT model,status FROM english_attempts WHERE id=$1 FOR UPDATE",[attemptId]);if(!at.rowCount||at.rows[0].status!=="in_progress"){await client.query("ROLLBACK");return res.status(409).json({error:"المحاولة غير متاحة أو تم تسليمها."});}
+ const qs=englishModels[at.rows[0].model];let score=0;for(const q of qs){const v=answers.find(x=>Number(x.questionId)===q.id)?.answer;const selected=Number.isInteger(v)?v:null;const ok=selected===q.answer;if(ok)score++;await client.query("INSERT INTO english_answers(attempt_id,question_id,answer,is_correct) VALUES($1,$2,$3,$4)",[attemptId,q.id,selected,ok]);}
+ await client.query("UPDATE english_attempts SET submitted_at=NOW(),score=$2,status='completed' WHERE id=$1",[attemptId,score]);await client.query("COMMIT");
+ const review=qs.map(q=>{const v=answers.find(x=>Number(x.questionId)===q.id)?.answer;return {id:q.id,en:q.en,ar:q.ar,options:q.options,optionsAr:q.optionsAr,selected:Number.isInteger(v)?v:null,correct:q.answer,isCorrect:v===q.answer,unanswered:v==null};});
+ res.json({score,total:qs.length,percentage:Math.round(score/qs.length*100),review});
+ }catch(e){await client.query("ROLLBACK");console.error(e);res.status(500).json({error:"حدث خطأ أثناء حفظ إجابات الإنجليزي."});}finally{client.release();}
+});
+app.get("/api/english/admin/summary",adminOnly,async(req,res)=>{const [a,s]=await Promise.all([pool.query("SELECT COUNT(*)::int total,COUNT(*) FILTER(WHERE status='completed')::int completed,COUNT(*) FILTER(WHERE status='in_progress')::int active,ROUND(AVG(score)::numeric,1) avg FROM english_attempts"),pool.query("SELECT COUNT(*)::int total FROM english_students")]);res.json({attempts:a.rows[0],students:s.rows[0].total});});
+app.get("/api/english/admin/attempts",adminOnly,async(req,res)=>{const r=await pool.query("SELECT ea.id,es.full_name,ea.model,ea.started_at,ea.submitted_at,ea.score,ea.total,ea.status FROM english_attempts ea JOIN english_students es ON es.id=ea.student_id ORDER BY ea.started_at DESC LIMIT 500");res.json(r.rows);});
+app.get("/api/english/admin/attempts/:id",adminOnly,async(req,res)=>{try{const a=await pool.query("SELECT ea.id,es.full_name,ea.model,ea.started_at,ea.submitted_at,ea.score,ea.total,ea.status FROM english_attempts ea JOIN english_students es ON es.id=ea.student_id WHERE ea.id=$1",[req.params.id]);if(!a.rowCount)return res.status(404).json({error:"المحاولة غير موجودة"});const attempt=a.rows[0],qs=englishModels[attempt.model]||[],saved=await pool.query("SELECT question_id,answer,is_correct FROM english_answers WHERE attempt_id=$1 ORDER BY question_id",[attempt.id]),byId=new Map(saved.rows.map(x=>[Number(x.question_id),x]));const review=qs.map((q,i)=>{const row=byId.get(Number(q.id)),selected=row&&Number.isInteger(row.answer)?row.answer:null;return {number:i+1,en:q.en,ar:q.ar,options:q.options,optionsAr:q.optionsAr,selected,correct:q.answer,isCorrect:selected===q.answer,unanswered:selected===null};});res.json({attempt,review});}catch(e){console.error(e);res.status(500).json({error:"تعذر تحميل تفاصيل المحاولة"});}});
+app.get("/api/english/admin/export.csv",adminOnly,async(req,res)=>{const r=await pool.query("SELECT es.full_name,ea.model,ea.started_at,ea.submitted_at,ea.score,ea.total,ea.status FROM english_attempts ea JOIN english_students es ON es.id=ea.student_id ORDER BY ea.started_at DESC");const esc=v=>'"'+String(v??"").replace(/"/g,'""')+'"';res.setHeader("Content-Type","text/csv; charset=utf-8");res.setHeader("Content-Disposition",'attachment; filename="english-final-results.csv"');res.send("\uFEFF"+["الاسم,النموذج,بداية المحاولة,وقت التسليم,الدرجة,المجموع,الحالة",...r.rows.map(x=>[x.full_name,x.model,x.started_at,x.submitted_at,x.score,x.total,x.status].map(esc).join(","))].join("\n"));});
+
 app.get("/api/biology/models",(req,res)=>res.json({A:biologyModels.A.length,B:biologyModels.B.length,C:biologyModels.C.length,total:biologyQuestions.length+biologyModels.C.length}));
 app.post("/api/biology/start",async(req,res)=>{
  try {
@@ -2215,6 +2244,7 @@ app.post("/api/check-answer", async (req,res) => {
    if(answer>=q.o.length)return res.status(400).json({error:"الخيار غير صالح."});
    return res.json({isCorrect:answer===q.c,correctIndex:q.c});
   }
+  if(subject==="english"){const r=await pool.query("SELECT model,status FROM english_attempts WHERE id=$1",[attemptId]);if(!r.rowCount)return res.status(404).json({error:"المحاولة غير موجودة."});model=r.rows[0].model;status=r.rows[0].status;const q=(englishModels[model]||[]).find(x=>x.id===Number(questionId));if(!q)return res.status(404).json({error:"السؤال غير موجود."});if(status!=="in_progress")return res.status(409).json({error:"تم تسليم هذا الاختبار."});if(answer>=q.options.length)return res.status(400).json({error:"الخيار غير صالح."});return res.json({isCorrect:answer===q.answer,correctIndex:q.answer});}
   if(subject!=="physics")return res.status(400).json({error:"المادة غير صحيحة."});
   const r=await pool.query("SELECT model,status FROM attempts WHERE id=$1",[attemptId]);
   if(!r.rowCount)return res.status(404).json({error:"المحاولة غير موجودة."});
